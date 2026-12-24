@@ -6,6 +6,7 @@ import { packages } from '../config/packages';
 import { agencyConfig } from '../config/agency';
 import { serviceImages } from '../config/images';
 import { GaleriaResultados } from '../components/GaleriaResultados';
+import { HeroMotion } from '../components/HeroMotion';
 import fotoInstrutor from '../assets/images/foto-instrutor-1.jpeg';
 import fotoVinicius from '../assets/images/foto-instrutor-2.jpeg';
 
@@ -66,124 +67,8 @@ export function Home() {
 
   return (
     <div id="home-page-container" className="flex flex-col">
-      {/* HERO SECTION */}
-      <section id="hero-section" className="relative pt-20 pb-20 lg:pt-32 lg:pb-32 overflow-hidden bg-brand-dark min-h-[640px] flex items-center">
-        {/* Fundo de imagens/ilustrações ocupando toda a extensão da seção Hero */}
-        <div
-          id="hero-services-bg-backdrop"
-          aria-hidden="true"
-          className="absolute inset-0 w-full h-full pointer-events-none overflow-hidden select-none"
-        >
-          {/* Grade/Mosaico abrangente preenchendo toda a seção */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4 w-full h-full opacity-60 md:opacity-65 transform -rotate-1 scale-105 filter saturate-125 contrast-105">
-            <div className="space-y-3 sm:space-y-4">
-              <img src={serviceImages.iaVideoProduto} alt="" className="w-full h-44 sm:h-52 object-cover rounded-2xl border border-white/10 shadow-xl" />
-              <img src={serviceImages.iaImagemAntesDepois} alt="" className="w-full h-48 sm:h-56 object-cover rounded-2xl border border-white/10 shadow-xl" />
-              <img src={serviceImages.iaVideosMensais} alt="" className="w-full h-40 sm:h-48 object-cover rounded-2xl border border-white/10 shadow-xl" />
-            </div>
-            <div className="space-y-3 sm:space-y-4 -mt-8">
-              <img src={serviceImages.iaConteudoCompleto} alt="" className="w-full h-48 sm:h-56 object-cover rounded-2xl border border-white/10 shadow-xl" />
-              <img src={serviceImages.provaVideoReal1} alt="" className="w-full h-48 sm:h-56 object-cover rounded-2xl border border-white/10 shadow-xl" />
-              <img src={serviceImages.provaVideoReal2} alt="" className="w-full h-44 sm:h-52 object-cover rounded-2xl border border-white/10 shadow-xl" />
-            </div>
-            <div className="space-y-3 sm:space-y-4">
-              <img src={serviceImages.iaVideoProduto} alt="" className="w-full h-44 sm:h-52 object-cover rounded-2xl border border-white/10 shadow-xl" />
-              <img src={serviceImages.iaImagemAntesDepois} alt="" className="w-full h-48 sm:h-56 object-cover rounded-2xl border border-white/10 shadow-xl" />
-              <img src={serviceImages.iaVideosMensais} alt="" className="w-full h-40 sm:h-48 object-cover rounded-2xl border border-white/10 shadow-xl" />
-            </div>
-            <div className="hidden sm:block space-y-3 sm:space-y-4 -mt-6">
-              <img src={serviceImages.iaConteudoCompleto} alt="" className="w-full h-48 sm:h-56 object-cover rounded-2xl border border-white/10 shadow-xl" />
-              <img src={serviceImages.provaVideoReal1} alt="" className="w-full h-44 sm:h-52 object-cover rounded-2xl border border-white/10 shadow-xl" />
-              <img src={serviceImages.provaVideoReal2} alt="" className="w-full h-48 sm:h-56 object-cover rounded-2xl border border-white/10 shadow-xl" />
-            </div>
-            <div className="hidden lg:block space-y-3 sm:space-y-4">
-              <img src={serviceImages.iaVideoProduto} alt="" className="w-full h-48 sm:h-56 object-cover rounded-2xl border border-white/10 shadow-xl" />
-              <img src={serviceImages.iaImagemAntesDepois} alt="" className="w-full h-44 sm:h-52 object-cover rounded-2xl border border-white/10 shadow-xl" />
-              <img src={serviceImages.iaVideosMensais} alt="" className="w-full h-48 sm:h-56 object-cover rounded-2xl border border-white/10 shadow-xl" />
-            </div>
-          </div>
-
-          {/* Gradientes para garantir contraste impecável e transição suave */}
-          <div className="absolute inset-0 bg-gradient-to-r from-brand-dark/95 via-brand-dark/80 to-brand-dark/60"></div>
-          <div className="absolute inset-0 bg-gradient-to-b from-brand-dark/70 via-transparent to-brand-dark"></div>
-        </div>
-
-        <div className="container mx-auto px-4 md:px-6 relative z-10">
-          <div className="max-w-4xl">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-              className="max-w-3xl"
-            >
-              <div className="inline-block border border-brand-accent/30 px-4 py-1.5 rounded-full text-xs font-black tracking-widest mb-6 bg-brand-accent/10 text-brand-accent">
-                VÍDEOS E IMAGENS COM IA PARA PEQUENOS NEGÓCIOS
-              </div>
-              <h1 className="text-5xl md:text-6xl lg:text-7xl font-heading font-black leading-[1.1] mb-6 text-brand-light uppercase tracking-tight drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">
-                VÍDEO E IMAGEM QUE VENDEM.<br />
-                SEM ESTÚDIO, SEM EQUIPE.<br />
-                <span className="text-brand-accent inline-block">SEM VOCÊ GRAVAR NADA.</span>
-              </h1>
-              <p className="text-lg md:text-2xl text-white mb-10 max-w-xl leading-relaxed text-pretty font-medium drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
-                Produzimos vídeos curtos e imagens profissionais com IA a partir das fotos dos seus produtos — prontos para Instagram, TikTok, Shopee Vídeos e WhatsApp. E se precisar, montamos a página para fechar a venda.
-              </p>
-              
-              <div className="flex flex-col sm:flex-row gap-4 mb-6">
-                <Link
-                  id="hero-cta-orcamento"
-                  to="/orcamento?pacote=video-teste"
-                  className="bg-brand-accent shadow-[0_0_15px_rgba(255,215,0,0.3)] hover:shadow-[0_0_30px_rgba(255,215,0,0.5)] hover:scale-105 hover:bg-brand-accent-hover text-[#0a0a0a] px-8 py-4 rounded-full font-semibold flex justify-center items-center gap-2 transition-all text-lg"
-                >
-                  VÍDEO TESTE — R$ 47
-                  <ArrowRight size={20} />
-                </Link>
-                <Link
-                  id="hero-cta-pacotes"
-                  to="/pacotes"
-                  className="bg-white/10 hover:bg-white/15 border border-brand-accent/40 text-brand-light px-8 py-4 rounded-full font-semibold flex justify-center items-center gap-2 transition-all text-lg group"
-                >
-                  <Clapperboard size={18} className="text-brand-accent group-hover:scale-110 transition-transform" />
-                  VER PACOTES
-                </Link>
-                <Link
-                  id="hero-cta-precos"
-                  to="/precos"
-                  className="bg-transparent border border-white text-brand-light hover:bg-[#111111] hover:text-[#0a0a0a] px-6 py-4 rounded-full font-semibold flex justify-center items-center transition-colors text-base"
-                >
-                  VER PREÇOS
-                </Link>
-              </div>
-
-              <div className="flex items-center gap-4 text-sm font-medium text-gray-400 mb-8">
-                <div className="flex items-center gap-1.5"><Globe size={16} /> Projetos próprios no ar</div>
-                <div className="w-1.5 h-1.5 rounded-full bg-white/10"></div>
-                <div className="flex items-center gap-1.5"><ShieldCheck size={16} /> Atendimento Brasil</div>
-                <div className="w-1.5 h-1.5 rounded-full bg-white/10"></div>
-                <div className="flex items-center gap-1.5"><Clock size={16} /> Vídeo teste em até 48h</div>
-              </div>
-
-              {/* Opções Rápidas da Hero */}
-              <div className="pt-2 border-t border-white/10">
-                <p className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-3">Comece por aqui:</p>
-                <div className="flex flex-wrap gap-2">
-                  <Link to="/orcamento?pacote=video-teste" className="bg-white/5 hover:bg-brand-accent hover:text-[#0a0a0a] text-brand-light text-xs font-bold px-4 py-2 rounded-full border border-white/10 transition-colors">
-                    🎬 Vídeo teste com IA — R$ 47
-                  </Link>
-                  <Link to="/servicos?filter=Vídeos com IA" className="bg-white/5 hover:bg-brand-accent hover:text-[#0a0a0a] text-brand-light text-xs font-bold px-4 py-2 rounded-full border border-white/10 transition-colors">
-                    📱 Pacotes mensais de vídeo
-                  </Link>
-                  <Link to="/servicos?filter=Imagens com IA" className="bg-white/5 hover:bg-brand-accent hover:text-[#0a0a0a] text-brand-light text-xs font-bold px-4 py-2 rounded-full border border-white/10 transition-colors">
-                    🖼️ Imagens de produto com IA
-                  </Link>
-                  <Link to="/portfolio" className="bg-white/5 hover:bg-brand-accent hover:text-[#0a0a0a] text-brand-light text-xs font-bold px-4 py-2 rounded-full border border-white/10 transition-colors">
-                    ⭐ Projetos no ar
-                  </Link>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
+      {/* HERO MOTION GRAPHICS */}
+      <HeroMotion />
 
       {/* OPÇÕES PRINCIPAIS ABAIXO DA HERO (CARROSSEL COM SCROLL LENTO PARA A DIREITA) */}
       <section id="explore-shortcuts" className="py-20 bg-[#0e0e0e] border-y border-white/10 relative overflow-hidden">
