@@ -39,7 +39,7 @@ export function Layout() {
     const timer = setTimeout(() => {
       const alvos = Array.from(
         document.querySelectorAll<HTMLElement>('main section, main .grid > *'),
-      ).filter((el) => el.id !== 'hero-section' && !el.classList.contains('sticky'));
+      ).filter((el) => el.id !== 'hero-section' && !el.closest('#hero-section') && !el.classList.contains('sticky'));
       alvos.forEach((el, i) => {
         el.classList.add('reveal');
         if (el.parentElement?.classList.contains('grid')) {

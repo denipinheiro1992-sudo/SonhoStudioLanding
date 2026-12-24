@@ -116,15 +116,15 @@ export function HeroMotion() {
         className="absolute bottom-0 left-[-6%] w-[420px] h-[420px] rounded-full bg-orange-500/15 blur-[130px] pointer-events-none"
       />
 
-      <div className="container mx-auto px-4 md:px-6 relative z-10 grid lg:grid-cols-2 gap-14 lg:gap-8 items-center">
-        {/* Copy */}
-        <div>
+      <div className="container mx-auto px-4 md:px-6 relative z-10 flex flex-col items-center text-center">
+        {/* Copy centralizada */}
+        <div className="flex flex-col items-center">
           {/* Boas-vindas com a logo em destaque animado */}
           <motion.div
             initial={{ opacity: 0, y: 30, scale: 0.94 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="mb-7"
+            className="mb-7 flex flex-col items-center"
           >
             <motion.p
               initial={{ opacity: 0, letterSpacing: '0.6em' }}
@@ -145,7 +145,7 @@ export function HeroMotion() {
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ delay: 0.55, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-              className="h-[3px] w-56 mt-4 rounded-full bg-gradient-to-r from-brand-accent via-white to-transparent origin-left"
+              className="h-[3px] w-56 mt-4 rounded-full bg-gradient-to-r from-transparent via-brand-accent to-transparent origin-center"
             />
           </motion.div>
 
@@ -178,7 +178,7 @@ export function HeroMotion() {
                   key={PALAVRAS[palavra]}
                   initial={{ y: '105%', rotate: 2 }} animate={{ y: 0, rotate: 0 }} exit={{ y: '-105%', rotate: -2 }}
                   transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-                  className="hero-shine-text absolute left-0 top-0 whitespace-nowrap"
+                  className="hero-shine-text absolute inset-x-0 top-0 whitespace-nowrap text-center"
                 >
                   {PALAVRAS[palavra]}
                 </motion.span>
@@ -196,7 +196,7 @@ export function HeroMotion() {
           <motion.p
             initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.48, duration: 0.6 }}
-            className="text-lg md:text-xl text-gray-300 mb-9 max-w-xl leading-relaxed font-medium"
+            className="text-lg md:text-xl text-gray-300 mb-9 max-w-2xl mx-auto leading-relaxed font-medium"
           >
             Objeto falante, gancho nos 2 primeiros segundos, narração natural e legenda queimada —
             vídeos curtos e imagens profissionais com IA a partir das fotos dos seus produtos,
@@ -206,7 +206,7 @@ export function HeroMotion() {
           <motion.div
             initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6, duration: 0.6 }}
-            className="flex flex-col sm:flex-row gap-4 mb-7"
+            className="flex flex-col sm:flex-row gap-4 mb-7 justify-center items-center"
           >
             <motion.div animate={{ scale: [1, 1.035, 1] }} transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}>
               <Link
@@ -229,7 +229,7 @@ export function HeroMotion() {
 
           <motion.div
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.75, duration: 0.6 }}
-            className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium text-gray-400"
+            className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm font-medium text-gray-400"
           >
             <span className="flex items-center gap-1.5"><Clock size={16} className="text-brand-accent" /> Teste em até 48h</span>
             <span className="flex items-center gap-1.5"><Sparkles size={16} className="text-brand-accent" /> 174 criações na galeria</span>
@@ -239,10 +239,10 @@ export function HeroMotion() {
         </div>
 
         {/* Palco motion graphics */}
-        <div className="relative h-[520px] sm:h-[580px] select-none" aria-hidden>
+        <div className="relative h-[520px] sm:h-[580px] select-none w-full max-w-3xl mt-14" aria-hidden>
           <Telefone
             src={FOTO_ESQUERDA}
-            legenda="Foto que vende"
+            legenda="Publicidade com IA"
             alt=""
             delay={0.55}
             className="left-0 sm:left-2 top-16 w-[150px] sm:w-[185px] aspect-[9/16] -rotate-[9deg] opacity-95"
