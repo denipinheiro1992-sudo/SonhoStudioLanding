@@ -50,3 +50,60 @@
     display: none;
   }
 }
+
+/* ===== Motion graphics em todo o site ===== */
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(48px, 32px) scale(1.12); }
+}
+.animate-drift { animation: drift 16s ease-in-out infinite; }
+.animate-drift-slow { animation: drift 24s ease-in-out infinite reverse; }
+
+/* Reveal ao rolar (ativado pelo Layout via IntersectionObserver) */
+.reveal {
+  opacity: 0;
+  transform: translateY(34px);
+  filter: blur(6px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal-visible { opacity: 1; transform: none; filter: none; }
+
+/* Cards: sobem e ganham brilho no hover; imagem dá zoom */
+.motion-card {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.45s ease, border-color 0.45s ease,
+              opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.motion-card:hover {
+  transform: translateY(-7px) scale(1.012);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 215, 0, 0.35), 0 0 34px rgba(255, 215, 0, 0.14);
+}
+.motion-card img { transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.motion-card:hover img { transform: scale(1.06); }
+
+/* Botões e links com resposta tátil */
+a, button { transition: transform 0.18s ease, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.3s ease; }
+a:active, button:active { transform: scale(0.97); }
+
+/* Sublinhado animado no menu */
+header nav a { position: relative; }
+header nav a::after {
+  content: ''; position: absolute; left: 0; bottom: -6px; height: 2px; width: 100%;
+  background: #ffd700; transform: scaleX(0); transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+header nav a:hover::after { transform: scaleX(1); }
+
+/* Links do rodapé deslizam */
+footer a { display: inline-block; }
+footer a:hover { transform: translateX(4px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; filter: none; transition: none; }
+  .animate-drift, .animate-drift-slow { animation: none; }
+  .motion-card:hover, .motion-card:hover img { transform: none; }
+}

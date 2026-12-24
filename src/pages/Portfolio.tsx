@@ -91,7 +91,7 @@ export function Portfolio() {
               NOSSO <span className="text-brand-accent">PORTFÓLIO.</span>
             </h1>
             <p className="text-lg text-gray-400">
-              Sem case inventado: estes são projetos nossos, publicados e abertos para você conferir o padrão dos nossos vídeos e imagens com IA antes de contratar.
+              Sem case inventado: projetos nossos no ar e a galeria completa separada por categoria — objetos falantes, publicidade, imagens, vídeos, personagens, avatares e influencer. Confira o padrão antes de contratar.
             </p>
           </div>
         </div>
@@ -171,7 +171,7 @@ export function Portfolio() {
         )}
       </section>
 
-      <GaleriaResultados />
+      <GaleriaResultados modo="categorias" />
     </div>
   );
 }

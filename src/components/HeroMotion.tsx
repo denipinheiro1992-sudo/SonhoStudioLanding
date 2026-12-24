@@ -3,13 +3,21 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Clapperboard, Clock, Globe, ShieldCheck, Sparkles, Play, Captions, Zap, BadgeCheck } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { serviceImages } from '../config/images';
+import { galeria } from '../config/galeria';
+
+// Telas dos celulares = imagens reais do portfólio (galeria), coerentes com a legenda.
+const fotoPortfolio = (trecho: string) =>
+  galeria.find((g) => g.src.includes(trecho))?.src ?? serviceImages.iaVideoProduto;
+const FOTO_CENTRO = fotoPortfolio('objeto%20%285%29'); // ovo falante na prateleira do mercado
+const FOTO_ESQUERDA = fotoPortfolio('IMG_6613'); // óculos falantes na praia (publicidade)
+const FOTO_DIREITA = fotoPortfolio('IMG_6667'); // cabo USB falante
 
 // Hero animada estilo motion graphics: ilustra o trabalho de vídeo com IA
 // (objeto falante no celular, legenda queimada, waveform, chips de produção).
 const PALAVRAS = ['FALANDO.', 'VENDENDO.', 'APARECENDO.'];
 const LEGENDAS = [
   '“Para tudo! Eu sou o seu produto…”',
-  '“Acelera, que eu tô crocante!”',
+  '“Me posta todo dia que eu vendo!”',
   '“Vídeo teste: R$ 47. Link na bio!”',
 ];
 
@@ -203,13 +211,15 @@ export function HeroMotion() {
         {/* Palco motion graphics */}
         <div className="relative h-[520px] sm:h-[580px] select-none" aria-hidden>
           <Telefone
-            src={serviceImages.provaVideoReal1}
+            src={FOTO_ESQUERDA}
+            legenda="Foto que vende"
             alt=""
             delay={0.55}
             className="left-0 sm:left-2 top-16 w-[150px] sm:w-[185px] aspect-[9/16] -rotate-[9deg] opacity-95"
           />
           <Telefone
-            src={serviceImages.iaImagemAntesDepois}
+            src={FOTO_DIREITA}
+            legenda="Objeto falante"
             alt=""
             delay={0.7}
             className="right-0 sm:right-2 top-20 w-[150px] sm:w-[185px] aspect-[9/16] rotate-[9deg] opacity-95"
@@ -227,8 +237,8 @@ export function HeroMotion() {
             className="absolute left-1/2 -translate-x-1/2 top-0 z-10 w-[238px] sm:w-[268px] aspect-[9/16] rounded-[2.1rem] border-[6px] border-[#2a2a2a] bg-black overflow-hidden shadow-[0_40px_90px_rgba(0,0,0,0.85),0_0_60px_rgba(255,215,0,0.22)]"
           >
             <motion.img
-              src={serviceImages.iaVideoProduto}
-              alt="Objeto falante com IA em vídeo no celular"
+              src={FOTO_CENTRO}
+              alt="Produto falante com IA em vídeo no celular, do nosso portfólio"
               animate={{ scale: [1, 1.12, 1] }}
               transition={{ duration: 6.6, repeat: Infinity, ease: 'easeInOut' }}
               className="w-full h-full object-cover"

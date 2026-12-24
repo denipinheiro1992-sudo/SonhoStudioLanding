@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import { Menu, X, ArrowRight } from 'lucide-react';
 import { agencyConfig } from '../config/agency';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, useScroll, useSpring } from 'motion/react';
 
 const navLinks = [
   { name: 'Home', path: '/' },
@@ -31,14 +31,48 @@ export function Layout() {
     window.scrollTo(0, 0);
   }, [location.pathname]);
 
+  const { scrollYProgress } = useScroll();
+  const progresso = useSpring(scrollYProgress, { stiffness: 120, damping: 26, mass: 0.4 });
+
+  // Motion em todo o site: seções e cards revelam ao entrar na tela, com stagger.
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      const alvos = Array.from(
+        document.querySelectorAll<HTMLElement>('main section, main .grid > *'),
+      ).filter((el) => el.id !== 'hero-section' && !el.classList.contains('sticky'));
+      alvos.forEach((el, i) => {
+        el.classList.add('reveal');
+        if (el.parentElement?.classList.contains('grid')) {
+          el.classList.add('motion-card');
+          el.style.transitionDelay = `${(i % 4) * 90}ms`;
+        }
+      });
+      const obs = new IntersectionObserver(
+        (entradas) => entradas.forEach((e) => {
+          if (e.isIntersecting) { e.target.classList.add('reveal-visible'); obs.unobserve(e.target); }
+        }),
+        { threshold: 0.08, rootMargin: '0px 0px -6% 0px' },
+      );
+      alvos.forEach((el) => obs.observe(el));
+      const fallback = setTimeout(() => alvos.forEach((el) => el.classList.add('reveal-visible')), 1600);
+      return () => { obs.disconnect(); clearTimeout(fallback); };
+    }, 60);
+    return () => clearTimeout(timer);
+  }, [location.pathname]);
+
   return (
     <div className="min-h-screen flex flex-col font-sans relative">
       {/* Ambient Background Effects */}
       <div className="fixed inset-0 z-[-1] overflow-hidden pointer-events-none">
-        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-brand-accent/20 rounded-full blur-[120px] mix-blend-screen animate-pulse-subtle"></div>
-        <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-white/5 rounded-full blur-[150px] mix-blend-screen animate-pulse-subtle" style={{ animationDelay: '2s' }}></div>
+        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-brand-accent/20 rounded-full blur-[120px] mix-blend-screen animate-drift"></div>
+        <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-white/5 rounded-full blur-[150px] mix-blend-screen animate-drift-slow" style={{ animationDelay: '2s' }}></div>
       </div>
 
+      <motion.div
+        aria-hidden
+        style={{ scaleX: progresso }}
+        className="fixed top-0 left-0 right-0 h-[3px] bg-brand-accent origin-left z-[60] shadow-[0_0_12px_rgba(255,215,0,0.7)]"
+      />
       <header
         className={`fixed top-0 w-full z-50 transition-all duration-300 border-b ${
           isScrolled
@@ -148,7 +182,14 @@ export function Layout() {
       </AnimatePresence>
 
       <main className="flex-1 pt-[80px]">
-        <Outlet />
+        <motion.div
+          key={location.pathname}
+          initial={{ opacity: 0, y: 26 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <Outlet />
+        </motion.div>
       </main>
 
       <footer className="bg-[#111111] text-brand-light pt-20 pb-10 border-t border-white/10 mt-auto">
