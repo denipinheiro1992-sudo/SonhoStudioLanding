@@ -12,7 +12,7 @@ export function Prices() {
             PREÇOS <span className="text-brand-accent">TRANSPARENTES.</span>
           </h1>
           <p className="text-lg text-gray-400">
-            Preço aberto para você decidir sem reunião: vídeos com IA e sites, com escopo e prazo claros antes de começar.
+            Preço aberto para você decidir sem reunião: vídeos e imagens com IA a partir de R$ 47, com escopo e prazo claros antes de começar.
           </p>
         </div>
       </section>
@@ -68,9 +68,9 @@ export function Prices() {
               <div className="inline-flex items-center gap-2 bg-brand-accent/20 text-brand-accent text-xs font-black px-3 py-1 rounded-full mb-4 border border-brand-accent/30">
                 <Clapperboard size={14} /> COMECE PEQUENO
               </div>
-              <h2 className="text-2xl md:text-3xl font-heading font-black mb-3">Vídeo teste com IA — R$ 97</h2>
+              <h2 className="text-2xl md:text-3xl font-heading font-black mb-3">Vídeo teste com IA — R$ 47</h2>
               <p className="text-gray-300 text-sm md:text-base mb-6 leading-relaxed">
-                Mande a foto ou o link de um produto e receba o vídeo completo em até 48h: roteiro, narração, animação, legenda e capa. Fechando um pacote em até 7 dias, os R$ 97 são abatidos.
+                Mande a foto ou o link de um produto e receba o vídeo completo em até 48h: roteiro, narração, animação, legenda e capa. Fechando um pacote em até 7 dias, os R$ 47 são abatidos.
               </p>
             </div>
             <Link
@@ -85,11 +85,11 @@ export function Prices() {
           <div className="bg-white/5 border border-white/20 rounded-2xl p-8 md:p-10 flex flex-col justify-between">
             <div>
               <div className="inline-flex items-center gap-2 bg-white/10 text-gray-300 text-xs font-black px-3 py-1 rounded-full mb-4">
-                SITES + VÍDEOS
+                VÍDEOS + IMAGENS
               </div>
               <h2 className="text-2xl md:text-3xl font-heading font-black mb-3">Pacotes Completos</h2>
               <p className="text-gray-400 text-sm md:text-base mb-6 leading-relaxed">
-                Pacote mensal de vídeos para postar com constância, site completo ou o combo dos dois — sem fidelidade.
+                Pacote mensal com vídeos e imagens para postar com constância a partir de R$ 497/mês — sem fidelidade.
               </p>
             </div>
             <Link

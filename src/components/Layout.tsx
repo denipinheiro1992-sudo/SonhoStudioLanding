@@ -164,7 +164,7 @@ export function Layout() {
                 />
               </div>
               <p className="text-gray-400 text-sm max-w-xs mb-6">
-                Sites e vídeos com IA para pequenos negócios venderem mais — sem você gravar nada.
+                Vídeos e imagens com IA para pequenos negócios venderem mais — sem você gravar nada e sem estúdio.
               </p>
               <div className="flex items-center gap-3">
                 <a
@@ -220,7 +220,8 @@ export function Layout() {
             <div>
               <h3 className="font-heading font-semibold text-lg mb-4 text-gray-400">SERVIÇOS</h3>
               <ul className="flex flex-col gap-3 text-sm text-brand-light/80">
-                <li><Link to="/servicos?filter=Sites" className="hover:text-brand-accent transition-colors">Montagem de Sites</Link></li>
+                <li><Link to="/servicos?filter=Imagens com IA" className="hover:text-brand-accent transition-colors">Imagens com IA</Link></li>
+                <li><Link to="/servicos?filter=Sites" className="hover:text-brand-accent transition-colors">Sites (complemento)</Link></li>
                 <li><Link to="/servicos?filter=Vídeos com IA" className="hover:text-brand-accent transition-colors">Vídeos com IA</Link></li>
               </ul>
             </div>
@@ -232,7 +233,7 @@ export function Layout() {
                 <li><Link to="/portfolio" className="hover:text-brand-accent transition-colors">Portfólio</Link></li>
                 <li><Link to="/precos" className="hover:text-brand-accent transition-colors">Preços</Link></li>
                 <li><Link to="/pacotes" className="hover:text-brand-accent transition-colors">Pacotes</Link></li>
-                <li><Link to="/orcamento?pacote=video-teste" className="hover:text-brand-accent transition-colors text-brand-accent font-semibold">Vídeo teste — R$ 97</Link></li>
+                <li><Link to="/orcamento?pacote=video-teste" className="hover:text-brand-accent transition-colors text-brand-accent font-semibold">Vídeo teste — R$ 47</Link></li>
               </ul>
             </div>
 

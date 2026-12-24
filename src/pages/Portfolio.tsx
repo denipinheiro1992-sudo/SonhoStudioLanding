@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { serviceImages } from '../config/images';
 
-const categories = ['Todos', 'Vídeos com IA', 'Sites'];
+const categories = ['Todos', 'Vídeos com IA', 'Imagens com IA', 'Sites'];
 
 interface Project {
   id: number;
@@ -22,7 +22,7 @@ const projects: Project[] = [
     title: 'Curioso Mapeado — vídeos com mapa animado',
     category: 'Vídeos com IA',
     tags: ['Vídeos com IA'],
-    image: serviceImages.producaoVideoReels,
+    image: serviceImages.iaVideosMensais,
     description: 'Canal próprio de geografia e história: roteiro, mapa animado, motion graphics, narração e legenda em vídeo curto para YouTube, Instagram e TikTok.',
     href: 'https://www.instagram.com/curiosomapeado/'
   },
@@ -31,7 +31,7 @@ const projects: Project[] = [
     title: 'Casa Mapeada — vídeos de produto',
     category: 'Vídeos com IA',
     tags: ['Vídeos com IA'],
-    image: serviceImages.fotosIaTratamento,
+    image: serviceImages.provaVideoReal1,
     description: 'Canal próprio de organização da casa: antes/depois, demonstração de produto e gancho forte nos primeiros segundos, sem filmagem.',
     href: 'https://www.instagram.com/casamapeada/'
   },
@@ -40,7 +40,7 @@ const projects: Project[] = [
     title: 'Sonho Objeto — objetos falantes com IA',
     category: 'Vídeos com IA',
     tags: ['Vídeos com IA'],
-    image: serviceImages.reelsShortsApp,
+    image: serviceImages.iaVideoProduto,
     description: 'Laboratório público de vídeo com IA: objetos ganham personagem, voz e legenda. É esse formato que adaptamos para o produto da sua loja.',
     href: 'https://www.instagram.com/sonhobjeto/'
   },
@@ -49,7 +49,7 @@ const projects: Project[] = [
     title: 'Página de vendas — O Brasil Explicado no Mapa',
     category: 'Sites',
     tags: ['Sites'],
-    image: serviceImages.landingPageMacbook,
+    image: serviceImages.socialPackGrid,
     description: 'Landing page de infoproduto publicada e em uso: oferta clara, preço visível e botão direto para o checkout, bonita no celular.',
     href: 'https://brasil-explicado-no-mapa.vercel.app/'
   },
@@ -58,7 +58,7 @@ const projects: Project[] = [
     title: 'Páginas de links dos nossos canais',
     category: 'Sites',
     tags: ['Sites'],
-    image: serviceImages.catalogoDigitalVinhos,
+    image: serviceImages.cardapioDigitalBurger,
     description: 'Páginas de links rápidas para bio de Instagram/TikTok, organizando produtos e redes em um endereço só.',
     href: 'https://curioso-mapeado-links.vercel.app/'
   },
@@ -67,7 +67,7 @@ const projects: Project[] = [
     title: 'Este site — Sonho Studio',
     category: 'Sites',
     tags: ['Sites'],
-    image: serviceImages.equipeSonhoStudio,
+    image: serviceImages.landingPageMacbook,
     description: 'O site que você está vendo: preço aberto, oferta de entrada clara e caminho curto até o WhatsApp. É esse padrão que montamos para o seu negócio.',
     href: 'https://sonho-studio-landing.vercel.app/'
   },
@@ -90,7 +90,7 @@ export function Portfolio() {
               NOSSO <span className="text-brand-accent">PORTFÓLIO.</span>
             </h1>
             <p className="text-lg text-gray-400">
-              Sem case inventado: estes são projetos nossos, publicados e abertos para você conferir o padrão de site e de vídeo com IA antes de contratar.
+              Sem case inventado: estes são projetos nossos, publicados e abertos para você conferir o padrão dos nossos vídeos e imagens com IA antes de contratar.
             </p>
           </div>
         </div>

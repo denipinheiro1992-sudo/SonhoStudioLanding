@@ -11,17 +11,17 @@ export interface Package {
   image: string;
 }
 
-// Pacotes da vitrine: só sites + vídeos com IA.
+// Vitrine: vídeos e imagens com IA primeiro; sites como complemento.
 // Os três primeiros aparecem em destaque na Home.
 export const packages: Package[] = [
   {
     id: 'video-teste',
     name: 'Vídeo Teste com IA',
-    description: 'Comece pequeno: 1 vídeo completo do seu produto, sem gravar nada. Fechando um pacote em até 7 dias, os R$ 97 são abatidos.',
-    price: 97,
+    description: 'Comece pequeno: 1 vídeo completo do seu produto, sem gravar nada. Fechando um pacote em até 7 dias, os R$ 47 são abatidos.',
+    price: 47,
     deliveryTime: 'Até 48h úteis',
     badge: 'COMECE POR AQUI',
-    image: serviceImages.reelsShortsApp,
+    image: serviceImages.iaVideoProduto,
     includes: [
       '1 vídeo 9:16 pronto para postar',
       'Roteiro com gancho + narração natural',
@@ -31,45 +31,76 @@ export const packages: Package[] = [
     ]
   },
   {
-    id: 'videos-crescimento',
-    name: 'Vídeos Crescimento',
-    description: '12 vídeos com IA por mês para postar 3x por semana com constância, a partir das fotos dos seus produtos.',
-    price: 1497,
+    id: 'conteudo-completo',
+    name: 'Conteúdo Completo',
+    description: '8 vídeos + 20 imagens/artes com IA por mês. Você manda as fotos dos produtos, a gente entrega o mês inteiro de conteúdo.',
+    price: 697,
     deliveryTime: 'Por mês • lotes semanais',
     badge: 'RECOMENDADO',
-    image: serviceImages.producaoVideoReels,
+    image: serviceImages.iaConteudoCompleto,
     includes: [
-      '12 vídeos/mês (Reels, TikTok, Shorts)',
-      'Roteiro, narração e animação',
-      'Legenda queimada + capa',
+      '8 vídeos com IA/mês (Reels, TikTok, Shorts)',
+      '20 imagens/artes com IA/mês',
+      'Capas, legendas e hashtags',
       '1 versão Shopee Vídeos/mês',
       'Sugestão de produtos da semana',
     ]
   },
   {
-    id: 'site-presenca-local',
-    name: 'Site Presença Local',
-    description: 'Site enxuto e profissional para o cliente te encontrar no Google e chamar no WhatsApp.',
-    price: 1997,
-    deliveryTime: 'Até 5 dias úteis (1ª versão)',
-    badge: 'SITE COMPLETO',
-    image: serviceImages.landingPageMacbook,
+    id: 'pack-imagens-produto',
+    name: 'Pack Imagens de Produto',
+    description: '10 imagens profissionais do seu produto com IA a partir da sua foto comum: cenário, antes/depois e fundo limpo para marketplace.',
+    price: 147,
+    deliveryTime: 'Até 3 dias úteis',
+    badge: 'FOTO QUE VENDE',
+    image: serviceImages.iaImagemAntesDepois,
     includes: [
-      'Início, serviços e contato',
-      'WhatsApp integrado',
-      'Google Maps',
-      'SEO básico e Analytics',
-      '1 rodada de ajustes',
+      '10 imagens de produto com IA',
+      'Cenários de uso e antes/depois',
+      'Fundo limpo p/ Shopee/Mercado Livre',
+      'Formatos feed, story e capa',
+      '1 rodada de ajuste',
+    ]
+  },
+  {
+    id: 'videos-essencial',
+    name: 'Vídeos Essencial',
+    description: '8 vídeos com IA por mês para postar 2x por semana com constância, sem gravar nada.',
+    price: 497,
+    deliveryTime: 'Por mês • lotes semanais',
+    badge: 'PARA COMEÇAR',
+    image: serviceImages.provaVideoReal1,
+    includes: [
+      '8 vídeos com IA/mês (9:16)',
+      'Roteiro, narração e animação',
+      'Legenda queimada + capa',
+      'Legenda do post + hashtags',
+    ]
+  },
+  {
+    id: 'videos-loja-ativa',
+    name: 'Loja Ativa',
+    description: '20 vídeos + 30 imagens com IA por mês: conteúdo quase diário para quem vende todo dia.',
+    price: 997,
+    deliveryTime: 'Por mês • lotes semanais',
+    badge: 'MAIS CONTEÚDO',
+    image: serviceImages.iaVideosMensais,
+    includes: [
+      '20 vídeos com IA/mês (9:16)',
+      '30 imagens/artes com IA/mês',
+      'Capas, legendas e hashtags',
+      '4 versões Shopee Vídeos/mês',
+      'Prioridade na fila de produção',
     ]
   },
   {
     id: 'landing-page-express',
     name: 'Landing Page Express',
-    description: 'Uma página de vendas feita para transformar visita em conversa no WhatsApp.',
-    price: 997,
+    description: 'Complemento: página de vendas para transformar a visita do seu vídeo em conversa no WhatsApp.',
+    price: 497,
     deliveryTime: 'Até 5 dias úteis (1ª versão)',
-    badge: 'PÁGINA DE VENDAS',
-    image: serviceImages.catalogoDigitalVinhos,
+    badge: 'COMPLEMENTO',
+    image: serviceImages.landingPageMacbook,
     includes: [
       'Design personalizado',
       'Texto de vendas estruturado',
@@ -79,26 +110,10 @@ export const packages: Package[] = [
     ]
   },
   {
-    id: 'site-mais-videos',
-    name: 'Site + Vídeos de Lançamento',
-    description: 'Landing page nova já com 4 vídeos com IA para divulgar a oferta na estreia.',
-    price: 2497,
-    deliveryTime: 'Até 5 dias úteis (1ª versão)',
-    badge: 'COMBO',
-    image: serviceImages.equipeSonhoStudio,
-    includes: [
-      'Landing Page Express completa',
-      '4 vídeos com IA (9:16)',
-      'Capas e legendas dos posts',
-      'WhatsApp, Maps e SEO básico',
-      '1 rodada de ajustes',
-    ]
-  },
-  {
     id: 'pagina-links-cardapio',
     name: 'Página de Links ou Cardápio Digital',
-    description: 'Página rápida e bonita no celular para ver produtos/cardápio e chamar no WhatsApp.',
-    price: 497,
+    description: 'Página rápida e bonita no celular para ver produtos/cardápio e chamar no WhatsApp, com QR Code.',
+    price: 247,
     deliveryTime: '2-3 dias úteis',
     badge: 'ENTRADA RÁPIDA',
     image: serviceImages.cardapioDigitalBurger,
@@ -112,13 +127,13 @@ export const packages: Package[] = [
   }
 ];
 
-// Recorrência mensal de vídeos com IA (produção remota, sem filmagem).
+// Recorrência mensal: vídeos + imagens com IA (produção remota, sem filmagem).
 export const recurringPlans = [
   {
     id: 'videos-essencial',
     name: 'Vídeos Essencial',
     description: 'Para começar a postar com constância: 2 vídeos por semana.',
-    price: 1097,
+    price: 497,
     period: '/mês',
     deliveryTime: '8 vídeos/mês • lotes semanais',
     includes: [
@@ -130,32 +145,32 @@ export const recurringPlans = [
     note: 'Sem fidelidade. Produção remota a partir de foto/link do produto.'
   },
   {
-    id: 'videos-crescimento',
-    name: 'Vídeos Crescimento',
-    description: 'O ritmo ideal para loja que vende toda semana: 3 vídeos por semana.',
-    price: 1497,
+    id: 'conteudo-completo',
+    name: 'Conteúdo Completo',
+    description: 'Vídeo e imagem resolvidos: o mês inteiro de conteúdo da sua loja.',
+    price: 697,
     period: '/mês',
-    deliveryTime: '12 vídeos/mês • lotes semanais',
+    deliveryTime: '8 vídeos + 20 imagens/mês • lotes semanais',
     includes: [
-      '12 vídeos com IA/mês',
-      'Roteiro, narração e animação',
-      'Legenda queimada + capa',
+      '8 vídeos com IA/mês',
+      '20 imagens/artes com IA/mês',
+      'Capas, legendas e hashtags',
       '1 versão Shopee Vídeos/mês',
       'Sugestão de produtos da semana',
     ],
-    note: 'Sem fidelidade. O vídeo teste de R$ 97 é abatido da primeira mensalidade.'
+    note: 'Sem fidelidade. O vídeo teste de R$ 47 é abatido da primeira mensalidade.'
   },
   {
     id: 'videos-loja-ativa',
-    name: 'Vídeos Loja Ativa',
+    name: 'Loja Ativa',
     description: 'Conteúdo quase diário para quem vende todo dia.',
-    price: 2197,
+    price: 997,
     period: '/mês',
-    deliveryTime: '20 vídeos/mês • lotes semanais',
+    deliveryTime: '20 vídeos + 30 imagens/mês • lotes semanais',
     includes: [
       '20 vídeos com IA/mês',
-      'Roteiro, narração e animação',
-      'Legenda queimada + capa',
+      '30 imagens/artes com IA/mês',
+      'Capas, legendas e hashtags',
       '4 versões Shopee Vídeos/mês',
       'Prioridade na fila de produção',
     ],

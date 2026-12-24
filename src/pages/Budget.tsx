@@ -174,12 +174,12 @@ export function Budget() {
                   className="w-full bg-white/5 border border-white/30 rounded-full px-4 py-3 focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-colors appearance-none"
                 >
                   <option value="">Selecione a faixa...</option>
-                  <option value="Video teste 97">Começar pelo vídeo teste (R$ 97)</option>
+                  <option value="Video teste 47">Começar pelo vídeo teste (R$ 47)</option>
+                  <option value="Pack imagens 147">Pack de imagens de produto (R$ 147)</option>
                   <option value="Ate 500">Até R$ 500</option>
-                  <option value="500 a 1500">R$ 500 – 1.500</option>
-                  <option value="1500 a 3000">R$ 1.500 – 3.000</option>
-                  <option value="3000 a 5000">R$ 3.000 – 5.000</option>
-                  <option value="Mais de 5000">Mais de R$ 5.000</option>
+                  <option value="300 a 700">R$ 300 – 700/mês</option>
+                  <option value="700 a 1500">R$ 700 – 1.500</option>
+                  <option value="Mais de 1500">Mais de R$ 1.500</option>
                 </select>
                 {errors.investimento && <span className="text-red-500 text-xs mt-1">Campo obrigatório</span>}
               </div>
@@ -190,7 +190,7 @@ export function Budget() {
               <input 
                 {...register("servicoDesejado")} 
                 className="w-full bg-white/5 border border-white/30 rounded-full px-4 py-3 focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-colors" 
-                placeholder="Ex: Vídeo teste R$ 97, Site Presença Local, Pacote de vídeos..."
+                placeholder="Ex: Vídeo teste R$ 47, Pack de imagens, Conteúdo Completo..."
               />
             </div>
 

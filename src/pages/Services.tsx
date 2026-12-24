@@ -5,7 +5,7 @@ import { agencyConfig } from '../config/agency';
 import { ArrowRight, CheckCircle2, Clapperboard, Sparkles } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
-const categories: ServiceCategory[] = ['Todos', 'Vídeos com IA', 'Sites'];
+const categories: ServiceCategory[] = ['Todos', 'Vídeos com IA', 'Imagens com IA', 'Sites'];
 
 export function Services() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -33,11 +33,11 @@ export function Services() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
             <div className="max-w-2xl">
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-black mb-6">
-                SITES E VÍDEOS COM IA.<br />
+                VÍDEOS E IMAGENS COM IA.<br />
                 <span className="text-brand-accent">SÓ ISSO — E BEM FEITO.</span>
               </h1>
               <p className="text-lg text-gray-400">
-                Dois focos: montagem de sites e criação de vídeos curtos com IA a partir das fotos dos seus produtos, sem você gravar nada.
+                Nosso foco: vídeos curtos e imagens profissionais com IA a partir das fotos dos seus produtos, sem você gravar nada e sem estúdio. Site entra como complemento, se você precisar de uma página para fechar a venda.
               </p>
             </div>
             <div className="shrink-0">
@@ -51,7 +51,7 @@ export function Services() {
                 <div className="text-left">
                   <div className="text-[11px] font-black text-brand-accent uppercase tracking-wider">Comece pequeno</div>
                   <div className="text-sm font-bold flex items-center gap-1">
-                    Vídeo teste por R$ 97 <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                    Vídeo teste por R$ 47 <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
                   </div>
                 </div>
               </Link>
@@ -175,10 +175,10 @@ export function Services() {
         <div className="bg-brand-accent shadow-[0_0_15px_rgba(255,215,0,0.3)] hover:shadow-[0_0_30px_rgba(255,215,0,0.5)] hover:scale-105 rounded-2xl p-10 md:p-16 flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="max-w-xl">
             <h2 className="text-3xl md:text-4xl font-heading font-black text-brand-light mb-4">
-              QUER SITE + VÍDEO JUNTO?
+              QUER VÍDEO + IMAGEM TODO MÊS?
             </h2>
             <p className="text-brand-light/80 font-medium text-lg">
-              O combo Site + Vídeos de Lançamento já vem com landing page e 4 vídeos com IA. Ou comece pelo teste de R$ 97 e cresça depois.
+              O Conteúdo Completo junta 8 vídeos + 20 imagens com IA por R$ 697/mês, sem fidelidade. Ou comece pelo vídeo teste de R$ 47 e cresça depois.
             </p>
           </div>
           <Link

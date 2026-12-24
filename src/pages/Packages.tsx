@@ -9,10 +9,10 @@ export function Packages() {
       <section className="bg-[#111111] text-brand-light pt-32 pb-20">
         <div className="container mx-auto px-4 md:px-6 text-center max-w-3xl">
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-black mb-6">
-            SITES E VÍDEOS COM IA, <span className="text-brand-accent">SEM ENROLAÇÃO.</span>
+            VÍDEOS E IMAGENS COM IA, <span className="text-brand-accent">SEM ENROLAÇÃO.</span>
           </h1>
           <p className="text-lg text-gray-400">
-            Comece pelo vídeo teste de R$ 97, poste toda semana com o pacote mensal e tenha um site profissional para fechar a venda.
+            Comece pelo vídeo teste de R$ 47 ou pelo pack de imagens de R$ 147. Depois, poste toda semana com o pacote mensal — sem fidelidade.
           </p>
         </div>
       </section>

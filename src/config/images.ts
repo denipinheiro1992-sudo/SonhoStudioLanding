@@ -22,7 +22,21 @@ import servicosOpcoesIlustracao from '../assets/images/servicos_opcoes_178951176
 import precosPlanosIlustracao from '../assets/images/precos_planos_1789511774552.jpg';
 import pacotesComboIlustracao from '../assets/images/pacotes_combo_1789511783998.jpg';
 
+// Imagens coerentes com cada produto (geradas 24/12/2026, sem texto inventado)
+import iaVideoProduto from '../assets/images/ia-video-produto.jpg';
+import iaImagemAntesDepois from '../assets/images/ia-imagem-antes-depois.jpg';
+import iaVideosMensais from '../assets/images/ia-videos-mensais.jpg';
+import iaConteudoCompleto from '../assets/images/ia-conteudo-completo.jpg';
+import provaVideoReal1 from '../assets/images/prova-video-real-1.jpg';
+import provaVideoReal2 from '../assets/images/prova-video-real-2.jpg';
+
 export const serviceImages = {
+  iaVideoProduto,
+  iaImagemAntesDepois,
+  iaVideosMensais,
+  iaConteudoCompleto,
+  provaVideoReal1,
+  provaVideoReal2,
   // Ilustrações 3D recém-geradas com fidelidade total
   servicosOpcoesIlustracao,
   precosPlanosIlustracao,

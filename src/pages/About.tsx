@@ -15,7 +15,7 @@ export function About() {
               SOBRE A <span className="text-brand-accent">{agencyConfig.name.toUpperCase()}.</span>
             </h1>
             <p className="text-lg text-gray-400">
-              Somos um estúdio enxuto com dois focos: montagem de sites e criação de vídeos com IA. Sem jargão, sem reunião interminável e sem você precisar gravar nada.
+              Somos um estúdio enxuto com um foco principal: criação de vídeos e imagens com IA para pequenos negócios. Site a gente também monta, como complemento. Sem jargão, sem reunião interminável e sem você precisar gravar nada.
             </p>
           </div>
         </div>
@@ -33,13 +33,13 @@ export function About() {
                 DA FOTO DO PRODUTO AO VÍDEO PRONTO.
               </h2>
               <p className="text-gray-400 leading-relaxed mb-6">
-                Você manda foto ou link do produto. A gente escreve o roteiro com gancho, gera a cena e a narração com IA, anima, legenda e entrega pronto para postar — o mesmo pipeline dos nossos canais Curioso Mapeado, Casa Mapeada e Sonho Objeto. Para sites, design e texto de vendas pensados para o cliente chamar no WhatsApp.
+                Você manda foto ou link do produto. A gente escreve o roteiro com gancho, gera a cena e a narração com IA, anima, legenda e entrega pronto para postar — o mesmo pipeline dos nossos canais Curioso Mapeado, Casa Mapeada e Sonho Objeto. O mesmo vale para as imagens: sua foto comum vira foto de anúncio profissional. E se precisar de página para fechar a venda, montamos também.
               </p>
               <div className="grid grid-cols-2 gap-4">
                 <div className="bg-black/30 p-4 rounded-xl border border-white/10">
                   <Monitor className="text-brand-accent mb-2" size={24} />
-                  <h4 className="font-bold text-sm">Sites & Landing Pages</h4>
-                  <p className="text-xs text-gray-400">Design, texto de vendas e publicação</p>
+                  <h4 className="font-bold text-sm">Imagens com IA</h4>
+                  <p className="text-xs text-gray-400">Foto de produto, artes e antes/depois</p>
                 </div>
                 <div className="bg-black/30 p-4 rounded-xl border border-white/10">
                   <Clapperboard className="text-brand-accent mb-2" size={24} />
@@ -52,18 +52,18 @@ export function About() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="relative aspect-[4/3] rounded-xl overflow-hidden border border-white/20 group">
                 <img
-                  src={serviceImages.equipeSonhoStudio}
-                  alt="Montagem de sites na Sonho Studio"
+                  src={serviceImages.iaImagemAntesDepois}
+                  alt="Imagens de produto com IA: antes e depois"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute bottom-2 left-2 bg-black/70 backdrop-blur-xs text-[10px] font-bold text-brand-light px-2 py-1 rounded">
-                  Montagem de sites
+                  Imagens com IA
                 </div>
               </div>
               <div className="relative aspect-[4/3] rounded-xl overflow-hidden border border-white/20 group">
                 <img
-                  src={serviceImages.producaoVideoReels}
+                  src={serviceImages.iaVideoProduto}
                   alt="Criação de vídeos com IA"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -81,14 +81,14 @@ export function About() {
       <section className="py-24 container mx-auto px-4 md:px-6 border-b border-white/20">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-heading font-black mb-4">COMO FUNCIONA NOSSO PROCESSO</h2>
-          <p className="text-gray-400 text-lg">Da foto do produto (ou da ideia do site) ao ar, sem enrolação.</p>
+          <p className="text-gray-400 text-lg">Da foto do produto ao vídeo e à imagem prontos para postar, sem enrolação.</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
           {[
             { num: '01', title: 'VOCÊ CONTA O QUE PRECISA.', desc: 'Briefing rápido.' },
             { num: '02', title: 'NÓS DEFINIMOS O PLANO.', desc: 'Escopo, valor e prazo claros.' },
-            { num: '03', title: 'A GENTE PRODUZ.', desc: 'Site e/ou vídeo com IA.' },
+            { num: '03', title: 'A GENTE PRODUZ.', desc: 'Vídeo e/ou imagem com IA.' },
             { num: '04', title: 'VOCÊ APROVA.', desc: 'Rodada de ajustes conforme pacote.' },
             { num: '05', title: 'PUBLICAMOS.', desc: 'Seu novo ativo vai para o ar.' }
           ].map(step => (

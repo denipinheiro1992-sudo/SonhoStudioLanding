@@ -9,6 +9,6 @@ export const agencyConfig = {
 };
 
 export const defaultMessages = {
-  quote: "Olá! Quero saber mais sobre sites e vídeos com IA para o meu negócio.",
-  contact: "Olá! Vim pelo site da Sonho Studio e quero começar pelo vídeo teste de R$ 97.",
+  quote: "Olá! Quero saber mais sobre vídeos e imagens com IA para o meu negócio.",
+  contact: "Olá! Vim pelo site da Sonho Studio e quero começar pelo vídeo teste de R$ 47.",
 };
