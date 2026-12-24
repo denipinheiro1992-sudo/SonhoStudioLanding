@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { serviceImages } from '../config/images';
+import { GaleriaResultados } from '../components/GaleriaResultados';
 
 const categories = ['Todos', 'Vídeos com IA', 'Imagens com IA', 'Sites'];
 
@@ -169,6 +170,8 @@ export function Portfolio() {
           </div>
         )}
       </section>
+
+      <GaleriaResultados />
     </div>
   );
 }

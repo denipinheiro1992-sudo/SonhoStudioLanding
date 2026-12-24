@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { packages } from '../config/packages';
 import { agencyConfig } from '../config/agency';
 import { serviceImages } from '../config/images';
+import { GaleriaResultados } from '../components/GaleriaResultados';
 import fotoInstrutor from '../assets/images/foto-instrutor-1.jpeg';
 import fotoVinicius from '../assets/images/foto-instrutor-2.jpeg';
 
@@ -719,6 +720,9 @@ export function Home() {
           </motion.div>
         </div>
       </section>
+
+      {/* GALERIA DE RESULTADOS (SE VIRA AI) */}
+      <GaleriaResultados />
 
       {/* CTA INTERMEDIÁRIO */}
       <section id="mid-cta-section" className="bg-brand-accent shadow-[0_0_15px_rgba(255,215,0,0.3)] py-20 text-brand-light">
