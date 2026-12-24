@@ -6,6 +6,11 @@ import { packages } from '../config/packages';
 import { agencyConfig } from '../config/agency';
 import { serviceImages } from '../config/images';
 import { GaleriaResultados } from '../components/GaleriaResultados';
+import { galeria } from '../config/galeria';
+
+// Imagens reais do portfólio nos cards (coerência com o que cada card promete)
+const fotoPortfolio = (trecho: string) =>
+  galeria.find((g) => g.src.includes(trecho))?.src ?? serviceImages.iaVideoProduto;
 import { HeroMotion } from '../components/HeroMotion';
 import fotoInstrutor from '../assets/images/foto-instrutor-1.jpeg';
 import fotoVinicius from '../assets/images/foto-instrutor-2.jpeg';
@@ -126,7 +131,7 @@ export function Home() {
                 badge: "Soluções Digitais",
                 title: "SERVIÇOS",
                 desc: "Foco principal: criação de vídeos e imagens com IA para pequenos negócios. Site entra como complemento, quando você precisa.",
-                image: serviceImages.iaVideosMensais,
+                image: fotoPortfolio('IMG_6667'),
                 btnText: "Ver Serviços",
               },
               {
@@ -135,7 +140,7 @@ export function Home() {
                 badge: "Valores Transparentes",
                 title: "PREÇOS",
                 desc: "Preço aberto, sem reunião para descobrir valor: vídeo teste de R$ 47, imagens a partir de R$ 147 e pacotes mensais a partir de R$ 497.",
-                image: serviceImages.iaImagemAntesDepois,
+                image: serviceImages.cardPrecos,
                 btnText: "Consultar Tabela",
               },
               {
@@ -153,7 +158,7 @@ export function Home() {
                 badge: "Projetos no ar",
                 title: "PORTFÓLIO",
                 desc: "Canais e páginas próprios publicados: a gente testa no nosso negócio antes de vender para o seu.",
-                image: serviceImages.provaVideoReal1,
+                image: serviceImages.cardPortfolio,
                 btnText: "Ver Portfólio",
               },
               {
@@ -162,7 +167,7 @@ export function Home() {
                 badge: "Quem produz",
                 title: "SOBRE NÓS",
                 desc: "Conheça quem produz seus vídeos e imagens com IA, sem jargão e sem reunião interminável.",
-                image: serviceImages.equipeSonhoStudio,
+                image: serviceImages.cardSobre,
                 btnText: "Conhecer a equipe",
               },
               {
@@ -171,7 +176,7 @@ export function Home() {
                 badge: "Proposta Express 24h",
                 title: "ORÇAMENTO",
                 desc: "Conte o que precisa e receba escopo, valor e prazo claros — ou comece direto pelo vídeo teste de R$ 47.",
-                image: serviceImages.iaVideoProduto,
+                image: serviceImages.cardOrcamento,
                 btnText: "Pedir Orçamento",
                 isAccent: true,
               },
@@ -182,7 +187,7 @@ export function Home() {
                 badge: "Soluções Digitais",
                 title: "SERVIÇOS",
                 desc: "Foco principal: criação de vídeos e imagens com IA para pequenos negócios. Site entra como complemento, quando você precisa.",
-                image: serviceImages.iaVideosMensais,
+                image: fotoPortfolio('IMG_6667'),
                 btnText: "Ver Serviços",
               },
               {
@@ -191,7 +196,7 @@ export function Home() {
                 badge: "Valores Transparentes",
                 title: "PREÇOS",
                 desc: "Preço aberto, sem reunião para descobrir valor: vídeo teste de R$ 47, imagens a partir de R$ 147 e pacotes mensais a partir de R$ 497.",
-                image: serviceImages.iaImagemAntesDepois,
+                image: serviceImages.cardPrecos,
                 btnText: "Consultar Tabela",
               },
               {
@@ -209,7 +214,7 @@ export function Home() {
                 badge: "Projetos no ar",
                 title: "PORTFÓLIO",
                 desc: "Canais e páginas próprios publicados: a gente testa no nosso negócio antes de vender para o seu.",
-                image: serviceImages.provaVideoReal1,
+                image: serviceImages.cardPortfolio,
                 btnText: "Ver Portfólio",
               },
               {
@@ -218,7 +223,7 @@ export function Home() {
                 badge: "Quem produz",
                 title: "SOBRE NÓS",
                 desc: "Conheça quem produz seus vídeos e imagens com IA, sem jargão e sem reunião interminável.",
-                image: serviceImages.equipeSonhoStudio,
+                image: serviceImages.cardSobre,
                 btnText: "Conhecer a equipe",
               },
               {
@@ -227,7 +232,7 @@ export function Home() {
                 badge: "Proposta Express 24h",
                 title: "ORÇAMENTO",
                 desc: "Conte o que precisa e receba escopo, valor e prazo claros — ou comece direto pelo vídeo teste de R$ 47.",
-                image: serviceImages.iaVideoProduto,
+                image: serviceImages.cardOrcamento,
                 btnText: "Pedir Orçamento",
                 isAccent: true,
               },
@@ -434,7 +439,7 @@ export function Home() {
             >
               <div className="w-full aspect-[16/10] rounded-xl overflow-hidden mb-5 bg-black/40 border border-white/10 relative">
                 <img
-                  src={serviceImages.cardapioDigitalBurger}
+                  src={serviceImages.segmentoRestaurante}
                   alt="Restaurantes e comida"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -468,7 +473,7 @@ export function Home() {
             >
               <div className="w-full aspect-[16/10] rounded-xl overflow-hidden mb-5 bg-black/40 border border-white/10 relative">
                 <img
-                  src={serviceImages.iaConteudoCompleto}
+                  src={serviceImages.agendamentoClinicaApp}
                   alt="Clínicas e Profissionais"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -502,7 +507,7 @@ export function Home() {
             >
               <div className="w-full aspect-[16/10] rounded-xl overflow-hidden mb-5 bg-black/40 border border-white/10 relative">
                 <img
-                  src={serviceImages.iaVideosMensais}
+                  src={fotoPortfolio('objeto%20%285%29')}
                   alt="Lojas e Comércio Local"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

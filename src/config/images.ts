@@ -29,6 +29,11 @@ import iaVideosMensais from '../assets/images/ia-videos-mensais.jpg';
 import iaConteudoCompleto from '../assets/images/ia-conteudo-completo.jpg';
 import provaVideoReal1 from '../assets/images/prova-video-real-1.jpg';
 import provaVideoReal2 from '../assets/images/prova-video-real-2.jpg';
+import cardPrecos from '../assets/images/card-precos.jpg';
+import cardOrcamento from '../assets/images/card-orcamento.jpg';
+import cardSobre from '../assets/images/card-sobre.jpg';
+import cardPortfolio from '../assets/images/card-portfolio.jpg';
+import segmentoRestaurante from '../assets/images/segmento-restaurante.jpg';
 
 export const serviceImages = {
   iaVideoProduto,
@@ -37,6 +42,11 @@ export const serviceImages = {
   iaConteudoCompleto,
   provaVideoReal1,
   provaVideoReal2,
+  cardPrecos,
+  cardOrcamento,
+  cardSobre,
+  cardPortfolio,
+  segmentoRestaurante,
   // Ilustrações 3D recém-geradas com fidelidade total
   servicosOpcoesIlustracao,
   precosPlanosIlustracao,
