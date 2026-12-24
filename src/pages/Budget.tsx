@@ -33,7 +33,7 @@ export function Budget() {
     const p = packages.find(p => p.id === pacoteId);
     if (p) initialService = `Pacote: ${p.name}`;
   } else if (planoId) {
-    initialService = `Plano Mensal`;
+    initialService = `Plano mensal de vídeos (${planoId})`;
   }
 
   const { register, handleSubmit, formState: { errors } } = useForm<FormData>({
@@ -43,7 +43,22 @@ export function Budget() {
   });
 
   const onSubmit = (data: FormData) => {
-    console.log("Form data:", data);
+    // Sem backend: o pedido vai direto para o WhatsApp da Sonho Studio,
+    // já formatado. Nada fica só no console.
+    const lines = [
+      "Olá! Vim pelo site da Sonho Studio e quero um orçamento.",
+      "",
+      `Nome: ${data.nome}`,
+      `WhatsApp: ${data.whatsapp}`,
+      data.empresa ? `Negócio: ${data.empresa}` : "",
+      data.segmento ? `Segmento: ${data.segmento}` : "",
+      data.cidade ? `Cidade/UF: ${data.cidade}` : "",
+      data.servicoDesejado ? `Interesse: ${data.servicoDesejado}` : "",
+      `Investimento previsto: ${data.investimento}`,
+      data.mensagem ? `Detalhes: ${data.mensagem}` : "",
+    ].filter(Boolean);
+    const url = `${agencyConfig.whatsappLink}?text=${encodeURIComponent(lines.join("\n"))}`;
+    window.open(url, "_blank", "noopener,noreferrer");
     setSubmitted(true);
   };
 
@@ -54,9 +69,9 @@ export function Budget() {
           <div className="w-20 h-20 bg-brand-accent shadow-[0_0_15px_rgba(255,215,0,0.3)] hover:shadow-[0_0_30px_rgba(255,215,0,0.5)] hover:scale-105/10 rounded-full flex items-center justify-center mx-auto mb-8">
             <CheckCircle2 size={40} className="text-brand-accent" />
           </div>
-          <h1 className="text-4xl md:text-5xl font-heading font-black mb-6 text-brand-light">RECEBEMOS SEU PROJETO.</h1>
+          <h1 className="text-4xl md:text-5xl font-heading font-black mb-6 text-brand-light">QUASE LÁ: CONFIRME NO WHATSAPP.</h1>
           <p className="text-lg text-gray-400 mb-10">
-            Agora já sabemos por onde começar. Nossa equipe entrará em contato em breve pelo WhatsApp fornecido.
+            Abrimos o WhatsApp com seu pedido já preenchido — é só apertar enviar por lá. Se a janela não abriu, toque no botão abaixo.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
             <a
@@ -88,7 +103,7 @@ export function Budget() {
               VAMOS TIRAR SUA IDEIA <span className="text-brand-accent">DO PAPEL.</span>
             </h1>
             <p className="text-lg text-gray-400">
-              Preencha o formulário abaixo para recebermos as informações iniciais e começarmos a desenhar seu projeto.
+              Preencha rapidinho: ao enviar, abrimos o WhatsApp com tudo formatado. Respondemos com escopo, valor e prazo claros.
             </p>
           </div>
         </div>
@@ -134,7 +149,8 @@ export function Budget() {
                   className="w-full bg-white/5 border border-white/30 rounded-full px-4 py-3 focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-colors appearance-none"
                 >
                   <option value="">Selecione...</option>
-                  <option value="Restaurante/Food">Restaurante / Delivery</option>
+                  <option value="LojaOnline">Loja online / Shopee / Mercado Livre</option>
+                  <option value="Restaurante/Food">Restaurante / Comida</option>
                   <option value="Saude/BemEstar">Saúde / Bem-Estar / Clínica</option>
                   <option value="Comercio/Varejo">Comércio / Loja</option>
                   <option value="Servicos">Prestador de Serviços</option>
@@ -158,6 +174,7 @@ export function Budget() {
                   className="w-full bg-white/5 border border-white/30 rounded-full px-4 py-3 focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-colors appearance-none"
                 >
                   <option value="">Selecione a faixa...</option>
+                  <option value="Video teste 97">Começar pelo vídeo teste (R$ 97)</option>
                   <option value="Ate 500">Até R$ 500</option>
                   <option value="500 a 1500">R$ 500 – 1.500</option>
                   <option value="1500 a 3000">R$ 1.500 – 3.000</option>
@@ -173,7 +190,7 @@ export function Budget() {
               <input 
                 {...register("servicoDesejado")} 
                 className="w-full bg-white/5 border border-white/30 rounded-full px-4 py-3 focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-colors" 
-                placeholder="Ex: Landing Page, Pacote Presença Local, etc."
+                placeholder="Ex: Vídeo teste R$ 97, Site Presença Local, Pacote de vídeos..."
               />
             </div>
 
@@ -191,7 +208,7 @@ export function Budget() {
               type="submit"
               className="w-full bg-[#111111] text-brand-light hover:text-[#0a0a0a] py-4 rounded-full font-black text-lg hover:bg-brand-accent shadow-[0_0_15px_rgba(255,215,0,0.3)] hover:shadow-[0_0_30px_rgba(255,215,0,0.5)] hover:scale-105 transition-colors mt-4"
             >
-              RECEBER PROPOSTA
+              ENVIAR PELO WHATSAPP
             </button>
           </form>
         </div>

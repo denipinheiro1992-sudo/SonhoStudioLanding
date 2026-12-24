@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { services } from '../config/services';
-import { TrendingUp, ArrowRight } from 'lucide-react';
+import { Clapperboard, ArrowRight } from 'lucide-react';
 
 export function Prices() {
   return (
@@ -12,7 +12,7 @@ export function Prices() {
             PREÇOS <span className="text-brand-accent">TRANSPARENTES.</span>
           </h1>
           <p className="text-lg text-gray-400">
-            Acreditamos que se o serviço é bom, o preço não precisa ser escondido. Veja os valores iniciais de cada serviço.
+            Preço aberto para você decidir sem reunião: vídeos com IA e sites, com escopo e prazo claros antes de começar.
           </p>
         </div>
       </section>
@@ -55,29 +55,29 @@ export function Prices() {
         </div>
         
         <div className="max-w-5xl mx-auto mt-6 text-sm text-gray-400 text-right">
-          * Valores podem variar de acordo com integrações complexas ou produção extensa de conteúdo.
+          * Valores fechados para o escopo descrito. Filmagem presencial ou escopo maior são orçados à parte, antes de começar.
         </div>
       </section>
       
       {/* CTAS */}
       <section className="container mx-auto px-4 md:px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {/* Simulator Card */}
+          {/* Entry offer Card */}
           <div className="bg-gradient-to-br from-white/10 to-white/5 border border-brand-accent/40 rounded-2xl p-8 md:p-10 flex flex-col justify-between shadow-xl">
             <div>
               <div className="inline-flex items-center gap-2 bg-brand-accent/20 text-brand-accent text-xs font-black px-3 py-1 rounded-full mb-4 border border-brand-accent/30">
-                <TrendingUp size={14} /> FERRAMENTA INTERATIVA
+                <Clapperboard size={14} /> COMECE PEQUENO
               </div>
-              <h2 className="text-2xl md:text-3xl font-heading font-black mb-3">Estime o Retorno (ROI)</h2>
+              <h2 className="text-2xl md:text-3xl font-heading font-black mb-3">Vídeo teste com IA — R$ 97</h2>
               <p className="text-gray-300 text-sm md:text-base mb-6 leading-relaxed">
-                Quer saber quanto suas vendas aumentam e em quanto tempo o projeto se paga? Use nossa calculadora gratuita e descubra agora.
+                Mande a foto ou o link de um produto e receba o vídeo completo em até 48h: roteiro, narração, animação, legenda e capa. Fechando um pacote em até 7 dias, os R$ 97 são abatidos.
               </p>
             </div>
             <Link
-              to="/simulador"
+              to="/orcamento?pacote=video-teste"
               className="inline-flex items-center justify-center gap-2 bg-brand-accent text-[#0a0a0a] px-6 py-3.5 rounded-full font-black text-base hover:bg-brand-accent-hover shadow-[0_0_20px_rgba(255,215,0,0.3)] transition-all"
             >
-              SIMULAR RETORNO EM 30S <ArrowRight size={16} />
+              QUERO O VÍDEO TESTE <ArrowRight size={16} />
             </Link>
           </div>
 
@@ -85,11 +85,11 @@ export function Prices() {
           <div className="bg-white/5 border border-white/20 rounded-2xl p-8 md:p-10 flex flex-col justify-between">
             <div>
               <div className="inline-flex items-center gap-2 bg-white/10 text-gray-300 text-xs font-black px-3 py-1 rounded-full mb-4">
-                COMBOS COM DESCONTO
+                SITES + VÍDEOS
               </div>
               <h2 className="text-2xl md:text-3xl font-heading font-black mb-3">Pacotes Completos</h2>
               <p className="text-gray-400 text-sm md:text-base mb-6 leading-relaxed">
-                Combinações estratégicas com desconto especial para você colocar todo o digital do seu negócio no ar de uma vez.
+                Pacote mensal de vídeos para postar com constância, site completo ou o combo dos dois — sem fidelidade.
               </p>
             </div>
             <Link

@@ -2,107 +2,74 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { serviceImages } from '../config/images';
 
-const categories = ['Todos', 'Restaurantes', 'Saúde', 'Comércio', 'Sites', 'Vídeos', 'Design', 'Apps', 'Automações'];
+const categories = ['Todos', 'Vídeos com IA', 'Sites'];
 
-const projects = [
+interface Project {
+  id: number;
+  title: string;
+  category: string;
+  tags: string[];
+  image: string;
+  description: string;
+  href: string;
+}
+
+// Portfólio honesto: projetos próprios no ar, abertos para conferir.
+// Quando houver cliente atendido (com autorização), ele entra aqui.
+const projects: Project[] = [
   {
     id: 1,
-    title: 'Delivery Web App & Painel de Cozinha',
-    category: 'Apps',
-    tags: ['Restaurantes', 'Web', 'Apps'],
-    isConceptual: false,
-    image: serviceImages.deliveryCozinhaPedidos,
-    description: 'Sistema completo com impressão de pedidos e acompanhamento em tempo real sem comissão de marketplace.'
+    title: 'Curioso Mapeado — vídeos com mapa animado',
+    category: 'Vídeos com IA',
+    tags: ['Vídeos com IA'],
+    image: serviceImages.producaoVideoReels,
+    description: 'Canal próprio de geografia e história: roteiro, mapa animado, motion graphics, narração e legenda em vídeo curto para YouTube, Instagram e TikTok.',
+    href: 'https://www.instagram.com/curiosomapeado/'
   },
   {
     id: 2,
-    title: 'Cardápio Digital & Totem QR Code',
-    category: 'Web',
-    tags: ['Restaurantes', 'Web', 'Design'],
-    isConceptual: false,
-    image: serviceImages.cardapioDigitalBurger,
-    description: 'Interface rápida e responsiva para clientes visualizarem pratos com fotos profissionais e pedirem pelo WhatsApp.'
+    title: 'Casa Mapeada — vídeos de produto',
+    category: 'Vídeos com IA',
+    tags: ['Vídeos com IA'],
+    image: serviceImages.fotosIaTratamento,
+    description: 'Canal próprio de organização da casa: antes/depois, demonstração de produto e gancho forte nos primeiros segundos, sem filmagem.',
+    href: 'https://www.instagram.com/casamapeada/'
   },
   {
     id: 3,
-    title: 'Atendimento WhatsApp IA & Chatbot',
-    category: 'Automações',
-    tags: ['Automações', 'Comércio'],
-    isConceptual: false,
-    image: serviceImages.atendimentoWhatsappIa,
-    description: 'Fluxo inteligente para triagem rápida, envio de cardápios e confirmação automática de pedidos no balcão.'
+    title: 'Sonho Objeto — objetos falantes com IA',
+    category: 'Vídeos com IA',
+    tags: ['Vídeos com IA'],
+    image: serviceImages.reelsShortsApp,
+    description: 'Laboratório público de vídeo com IA: objetos ganham personagem, voz e legenda. É esse formato que adaptamos para o produto da sua loja.',
+    href: 'https://www.instagram.com/sonhobjeto/'
   },
   {
     id: 4,
-    title: 'Identidade Visual & Branding Manual',
-    category: 'Design',
-    tags: ['Design', 'Restaurantes', 'Comércio'],
-    isConceptual: false,
-    image: serviceImages.identidadeVisualBranding,
-    description: 'Guia de marca, tipografia, paleta de cores e padronização visual para embalagens, cardápios e redes sociais.'
+    title: 'Página de vendas — O Brasil Explicado no Mapa',
+    category: 'Sites',
+    tags: ['Sites'],
+    image: serviceImages.landingPageMacbook,
+    description: 'Landing page de infoproduto publicada e em uso: oferta clara, preço visível e botão direto para o checkout, bonita no celular.',
+    href: 'https://brasil-explicado-no-mapa.vercel.app/'
   },
   {
     id: 5,
-    title: 'Catálogo Digital & Distribuidora de Vinhos',
-    category: 'Web',
-    tags: ['Comércio', 'Web', 'Apps'],
-    isConceptual: false,
+    title: 'Páginas de links dos nossos canais',
+    category: 'Sites',
+    tags: ['Sites'],
     image: serviceImages.catalogoDigitalVinhos,
-    description: 'Vitrine digital moderna com fotos ambientadas, controle de estoque e botão direto de fechamento no WhatsApp.'
+    description: 'Páginas de links rápidas para bio de Instagram/TikTok, organizando produtos e redes em um endereço só.',
+    href: 'https://curioso-mapeado-links.vercel.app/'
   },
   {
     id: 6,
-    title: 'Gestão de Pedidos para Empório & Mercados',
-    category: 'Apps',
-    tags: ['Comércio', 'Apps', 'Automações'],
-    isConceptual: false,
-    image: serviceImages.gestaoPedidosMercado,
-    description: 'Web app prático para separação de compras, atualização de status e comunicação com o cliente local.'
-  },
-  {
-    id: 7,
-    title: 'Agendamento Online para Clínicas & Consultórios',
-    category: 'Apps',
-    tags: ['Saúde', 'Apps', 'Sites'],
-    isConceptual: false,
-    image: serviceImages.agendamentoClinicaApp,
-    description: 'Plataforma para marcação de consultas 24/7 com confirmação automática e redução de faltas.'
-  },
-  {
-    id: 8,
-    title: 'Produção Audiovisual & Reels Gastronômicos',
-    category: 'Vídeos',
-    tags: ['Vídeos', 'Restaurantes'],
-    isConceptual: false,
-    image: serviceImages.producaoVideoReels,
-    description: 'Captação e edição dinâmica com iluminação de estúdio para impulsionar o engajamento e as vendas locais.'
-  },
-  {
-    id: 9,
-    title: 'Estúdio de Áudio & Jingle Express',
-    category: 'Áudio',
-    tags: ['Vídeos', 'Comércio'],
-    isConceptual: false,
-    image: serviceImages.estudioAudioJingle,
-    description: 'Criação de identidade sonora marcante, locução profissional e trilhas para campanhas de rádio e redes.'
-  },
-  {
-    id: 10,
-    title: 'Fotos Comerciais & Ambientação com IA',
-    category: 'Design',
-    tags: ['Design', 'Comércio'],
-    isConceptual: false,
-    image: serviceImages.fotosIaProdutos,
-    description: 'Transformação de fotos simples em imagens com estética de catálogo publicitário de alto padrão.'
-  },
-  {
-    id: 11,
-    title: 'Site Profissional & Ecossistema Sonho Studio',
+    title: 'Este site — Sonho Studio',
     category: 'Sites',
-    tags: ['Sites', 'Web'],
-    isConceptual: false,
+    tags: ['Sites'],
     image: serviceImages.equipeSonhoStudio,
-    description: 'Páginas ultra velozes com UX refinada, alta taxa de conversão e integração com analytics e mídias.'
+    description: 'O site que você está vendo: preço aberto, oferta de entrada clara e caminho curto até o WhatsApp. É esse padrão que montamos para o seu negócio.',
+    href: 'https://sonho-studio-landing.vercel.app/'
   },
 ];
 
@@ -123,7 +90,7 @@ export function Portfolio() {
               NOSSO <span className="text-brand-accent">PORTFÓLIO.</span>
             </h1>
             <p className="text-lg text-gray-400">
-              Conheça alguns dos nossos trabalhos e estudos de caso focados em gerar resultados reais para pequenos negócios.
+              Sem case inventado: estes são projetos nossos, publicados e abertos para você conferir o padrão de site e de vídeo com IA antes de contratar.
             </p>
           </div>
         </div>
@@ -173,11 +140,7 @@ export function Portfolio() {
                     loading="lazy"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-80 group-hover:opacity-60 transition-opacity"></div>
-                  {project.isConceptual && (
-                    <div className="absolute top-4 left-4 bg-[#111111] text-brand-light text-xs font-black px-3 py-1 rounded-full border border-white/10">
-                      PROJETO CONCEITUAL
-                    </div>
-                  )}
+                  <div className="absolute top-4 left-4 bg-[#111111] text-brand-accent text-xs font-black px-3 py-1 rounded-full border border-brand-accent/40">PROJETO PRÓPRIO • NO AR</div>
                   <div className="absolute bottom-3 left-4 right-4">
                     <div className="flex flex-wrap gap-2">
                       {project.tags.map((tag, i) => (
@@ -189,8 +152,11 @@ export function Portfolio() {
                   </div>
                 </div>
                 <div>
-                  <h3 className="text-2xl font-heading font-black mb-1 group-hover:text-brand-accent transition-colors">{project.title}</h3>
-                  <p className="text-gray-400 text-sm">{project.description}</p>
+                  <a href={project.href} target="_blank" rel="noreferrer" className="block">
+                    <h3 className="text-2xl font-heading font-black mb-1 group-hover:text-brand-accent transition-colors">{project.title}</h3>
+                    <p className="text-gray-400 text-sm mb-2">{project.description}</p>
+                    <span className="text-sm font-black text-brand-accent">Abrir projeto →</span>
+                  </a>
                 </div>
               </motion.div>
             ))}

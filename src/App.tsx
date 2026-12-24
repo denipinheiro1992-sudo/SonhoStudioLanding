@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { Home } from './pages/Home';
 import { Services } from './pages/Services';
@@ -12,7 +12,6 @@ import { Packages } from './pages/Packages';
 import { About } from './pages/About';
 import { Portfolio } from './pages/Portfolio';
 import { Budget } from './pages/Budget';
-import { RoiCalculator } from './pages/RoiCalculator';
 
 export default function App() {
   return (
@@ -23,8 +22,8 @@ export default function App() {
           <Route path="servicos" element={<Services />} />
           <Route path="precos" element={<Prices />} />
           <Route path="pacotes" element={<Packages />} />
-          <Route path="simulador" element={<RoiCalculator />} />
-          <Route path="calculadora-roi" element={<RoiCalculator />} />
+          <Route path="simulador" element={<Navigate to="/pacotes" replace />} />
+          <Route path="calculadora-roi" element={<Navigate to="/pacotes" replace />} />
           <Route path="sobre" element={<About />} />
           <Route path="portfolio" element={<Portfolio />} />
           <Route path="orcamento" element={<Budget />} />

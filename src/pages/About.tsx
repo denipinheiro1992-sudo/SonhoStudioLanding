@@ -2,7 +2,7 @@ import { agencyConfig } from '../config/agency';
 import fotoInstrutor from '../assets/images/foto-instrutor-1.jpeg';
 import fotoVinicius from '../assets/images/foto-instrutor-2.jpeg';
 import { serviceImages } from '../config/images';
-import { Sparkles, Monitor, Disc3 } from 'lucide-react';
+import { Sparkles, Monitor, Clapperboard } from 'lucide-react';
 
 export function About() {
   return (
@@ -15,7 +15,7 @@ export function About() {
               SOBRE A <span className="text-brand-accent">{agencyConfig.name.toUpperCase()}.</span>
             </h1>
             <p className="text-lg text-gray-400">
-              Somos uma agência digital focada na execução. Sem jargões complicados, sem reuniões intermináveis. Entregamos design, marketing e tecnologia rápido para o seu negócio vender mais.
+              Somos um estúdio enxuto com dois focos: montagem de sites e criação de vídeos com IA. Sem jargão, sem reunião interminável e sem você precisar gravar nada.
             </p>
           </div>
         </div>
@@ -27,24 +27,24 @@ export function About() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center mb-10">
             <div>
               <div className="inline-flex items-center gap-2 bg-brand-accent/20 text-brand-accent text-xs font-black px-3 py-1.5 rounded-full mb-4">
-                <Sparkles size={14} /> NOSSO ESTÚDIO CRIATIVO
+                <Sparkles size={14} /> NOSSO PROCESSO COM IA
               </div>
               <h2 className="text-3xl md:text-4xl font-heading font-black mb-4">
-                INFRAESTRUTURA DEDICADA À SUA MARCA.
+                DA FOTO DO PRODUTO AO VÍDEO PRONTO.
               </h2>
               <p className="text-gray-400 leading-relaxed mb-6">
-                Combinamos ilhas de edição audiovisual de ponta, captação 4K com estabilização, iluminação cênica de estúdio e estúdio dedicado para criação de áudio e jingles publicitários. Tudo integrado para agilizar cada entrega em até 5 dias úteis.
+                Você manda foto ou link do produto. A gente escreve o roteiro com gancho, gera a cena e a narração com IA, anima, legenda e entrega pronto para postar — o mesmo pipeline dos nossos canais Curioso Mapeado, Casa Mapeada e Sonho Objeto. Para sites, design e texto de vendas pensados para o cliente chamar no WhatsApp.
               </p>
               <div className="grid grid-cols-2 gap-4">
                 <div className="bg-black/30 p-4 rounded-xl border border-white/10">
                   <Monitor className="text-brand-accent mb-2" size={24} />
-                  <h4 className="font-bold text-sm">Design & Edição</h4>
-                  <p className="text-xs text-gray-400">Suíte completa Adobe & IA</p>
+                  <h4 className="font-bold text-sm">Sites & Landing Pages</h4>
+                  <p className="text-xs text-gray-400">Design, texto de vendas e publicação</p>
                 </div>
                 <div className="bg-black/30 p-4 rounded-xl border border-white/10">
-                  <Disc3 className="text-brand-accent mb-2" size={24} />
-                  <h4 className="font-bold text-sm">Áudio & Jingles</h4>
-                  <p className="text-xs text-gray-400">Captação e masterização</p>
+                  <Clapperboard className="text-brand-accent mb-2" size={24} />
+                  <h4 className="font-bold text-sm">Vídeos com IA</h4>
+                  <p className="text-xs text-gray-400">Roteiro, narração, animação e legenda</p>
                 </div>
               </div>
             </div>
@@ -53,23 +53,23 @@ export function About() {
               <div className="relative aspect-[4/3] rounded-xl overflow-hidden border border-white/20 group">
                 <img
                   src={serviceImages.equipeSonhoStudio}
-                  alt="Estúdio Sonho Studio"
+                  alt="Montagem de sites na Sonho Studio"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute bottom-2 left-2 bg-black/70 backdrop-blur-xs text-[10px] font-bold text-brand-light px-2 py-1 rounded">
-                  Ilha de Criação & Vídeo
+                  Montagem de sites
                 </div>
               </div>
               <div className="relative aspect-[4/3] rounded-xl overflow-hidden border border-white/20 group">
                 <img
-                  src={serviceImages.estudioAudioJingle}
-                  alt="Estúdio de Áudio"
+                  src={serviceImages.producaoVideoReels}
+                  alt="Criação de vídeos com IA"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute bottom-2 left-2 bg-black/70 backdrop-blur-xs text-[10px] font-bold text-brand-light px-2 py-1 rounded">
-                  Estúdio de Áudio & Gravação
+                  Criação de vídeos com IA
                 </div>
               </div>
             </div>
@@ -81,14 +81,14 @@ export function About() {
       <section className="py-24 container mx-auto px-4 md:px-6 border-b border-white/20">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-heading font-black mb-4">COMO FUNCIONA NOSSO PROCESSO</h2>
-          <p className="text-gray-400 text-lg">Da ideia ao ar em tempo recorde.</p>
+          <p className="text-gray-400 text-lg">Da foto do produto (ou da ideia do site) ao ar, sem enrolação.</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
           {[
             { num: '01', title: 'VOCÊ CONTA O QUE PRECISA.', desc: 'Briefing rápido.' },
             { num: '02', title: 'NÓS DEFINIMOS O PLANO.', desc: 'Escopo, valor e prazo claros.' },
-            { num: '03', title: 'A GENTE PRODUZ.', desc: 'Design, mídia ou tecnologia.' },
+            { num: '03', title: 'A GENTE PRODUZ.', desc: 'Site e/ou vídeo com IA.' },
             { num: '04', title: 'VOCÊ APROVA.', desc: 'Rodada de ajustes conforme pacote.' },
             { num: '05', title: 'PUBLICAMOS.', desc: 'Seu novo ativo vai para o ar.' }
           ].map(step => (

@@ -2,10 +2,10 @@ import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { services, ServiceCategory } from '../config/services';
 import { agencyConfig } from '../config/agency';
-import { ArrowRight, CheckCircle2, TrendingUp, Sparkles } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Clapperboard, Sparkles } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
-const categories: ServiceCategory[] = ['Todos', 'Conteúdo', 'Web', 'Apps', 'Automação', 'Design', 'Áudio'];
+const categories: ServiceCategory[] = ['Todos', 'Vídeos com IA', 'Sites'];
 
 export function Services() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -33,25 +33,25 @@ export function Services() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
             <div className="max-w-2xl">
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-black mb-6">
-                TUDO QUE SEU NEGÓCIO PRECISA.<br />
-                <span className="text-brand-accent">SEM CONTRATAR CINCO FORNECEDORES.</span>
+                SITES E VÍDEOS COM IA.<br />
+                <span className="text-brand-accent">SÓ ISSO — E BEM FEITO.</span>
               </h1>
               <p className="text-lg text-gray-400">
-                Marketing, design e tecnologia rápida. Projetos expressos com entrega inicial em até 5 dias úteis.
+                Dois focos: montagem de sites e criação de vídeos curtos com IA a partir das fotos dos seus produtos, sem você gravar nada.
               </p>
             </div>
             <div className="shrink-0">
               <Link
-                to="/simulador"
+                to="/orcamento?pacote=video-teste"
                 className="inline-flex items-center gap-3 bg-white/10 hover:bg-white/15 border border-brand-accent/40 text-brand-light px-6 py-3.5 rounded-2xl font-bold transition-all shadow-lg group"
               >
                 <div className="w-10 h-10 rounded-xl bg-brand-accent text-[#0a0a0a] flex items-center justify-center font-black group-hover:scale-105 transition-transform">
-                  <TrendingUp size={20} />
+                  <Clapperboard size={20} />
                 </div>
                 <div className="text-left">
-                  <div className="text-[11px] font-black text-brand-accent uppercase tracking-wider">Novo • Simulador</div>
+                  <div className="text-[11px] font-black text-brand-accent uppercase tracking-wider">Comece pequeno</div>
                   <div className="text-sm font-bold flex items-center gap-1">
-                    Calcular ROI do Projeto <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                    Vídeo teste por R$ 97 <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
                   </div>
                 </div>
               </Link>
@@ -175,17 +175,17 @@ export function Services() {
         <div className="bg-brand-accent shadow-[0_0_15px_rgba(255,215,0,0.3)] hover:shadow-[0_0_30px_rgba(255,215,0,0.5)] hover:scale-105 rounded-2xl p-10 md:p-16 flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="max-w-xl">
             <h2 className="text-3xl md:text-4xl font-heading font-black text-brand-light mb-4">
-              NÃO ACHOU O QUE PRECISA?
+              QUER SITE + VÍDEO JUNTO?
             </h2>
             <p className="text-brand-light/80 font-medium text-lg">
-              Podemos montar uma solução ou pacote específico para o momento do seu negócio.
+              O combo Site + Vídeos de Lançamento já vem com landing page e 4 vídeos com IA. Ou comece pelo teste de R$ 97 e cresça depois.
             </p>
           </div>
           <Link
-            to="/orcamento"
+            to="/pacotes"
             className="bg-[#111111] text-brand-light px-8 py-4 rounded-full font-black text-lg hover:bg-brand-dark hover:text-brand-light transition-colors shrink-0"
           >
-            MONTAR PACOTE
+            VER PACOTES
           </Link>
         </div>
       </section>

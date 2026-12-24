@@ -9,7 +9,6 @@ const navLinks = [
   { name: 'Serviços', path: '/servicos' },
   { name: 'Preços', path: '/precos' },
   { name: 'Pacotes', path: '/pacotes' },
-  { name: 'Simulador ROI', path: '/simulador' },
   { name: 'Portfólio', path: '/portfolio' },
   { name: 'Sobre', path: '/sobre' },
 ];
@@ -165,7 +164,7 @@ export function Layout() {
                 />
               </div>
               <p className="text-gray-400 text-sm max-w-xs mb-6">
-                Marketing, design e tecnologia rápida para pequenos negócios venderem mais.
+                Sites e vídeos com IA para pequenos negócios venderem mais — sem você gravar nada.
               </p>
               <div className="flex items-center gap-3">
                 <a
@@ -221,22 +220,19 @@ export function Layout() {
             <div>
               <h3 className="font-heading font-semibold text-lg mb-4 text-gray-400">SERVIÇOS</h3>
               <ul className="flex flex-col gap-3 text-sm text-brand-light/80">
-                <li><Link to="/servicos?filter=Web" className="hover:text-brand-accent transition-colors">Sites & Landing Pages</Link></li>
-                <li><Link to="/servicos?filter=Conteúdo" className="hover:text-brand-accent transition-colors">Vídeos & Reels</Link></li>
-                <li><Link to="/servicos?filter=Apps" className="hover:text-brand-accent transition-colors">Apps & Sistemas</Link></li>
-                <li><Link to="/servicos?filter=Design" className="hover:text-brand-accent transition-colors">Design & Imagens</Link></li>
-                <li><Link to="/servicos?filter=Automação" className="hover:text-brand-accent transition-colors">Chatbots & Automação</Link></li>
+                <li><Link to="/servicos?filter=Sites" className="hover:text-brand-accent transition-colors">Montagem de Sites</Link></li>
+                <li><Link to="/servicos?filter=Vídeos com IA" className="hover:text-brand-accent transition-colors">Vídeos com IA</Link></li>
               </ul>
             </div>
 
             <div>
               <h3 className="font-heading font-semibold text-lg mb-4 text-gray-400">EMPRESA</h3>
               <ul className="flex flex-col gap-3 text-sm text-brand-light/80">
-                <li><Link to="/simulador" className="hover:text-brand-accent transition-colors text-brand-accent font-semibold">Simulador de ROI</Link></li>
                 <li><Link to="/sobre" className="hover:text-brand-accent transition-colors">Sobre</Link></li>
                 <li><Link to="/portfolio" className="hover:text-brand-accent transition-colors">Portfólio</Link></li>
                 <li><Link to="/precos" className="hover:text-brand-accent transition-colors">Preços</Link></li>
                 <li><Link to="/pacotes" className="hover:text-brand-accent transition-colors">Pacotes</Link></li>
+                <li><Link to="/orcamento?pacote=video-teste" className="hover:text-brand-accent transition-colors text-brand-accent font-semibold">Vídeo teste — R$ 97</Link></li>
               </ul>
             </div>
 

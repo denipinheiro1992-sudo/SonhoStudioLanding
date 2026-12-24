@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Clock, Globe, ShieldCheck, CheckCircle2, ChevronDown, Star, Quote, Sparkles, TrendingUp, Monitor, Disc3 } from 'lucide-react';
+import { ArrowRight, Clock, Globe, ShieldCheck, CheckCircle2, ChevronDown, Sparkles, Monitor, Clapperboard } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { packages } from '../config/packages';
 import { agencyConfig } from '../config/agency';
@@ -11,50 +11,55 @@ import fotoVinicius from '../assets/images/foto-instrutor-2.jpeg';
 export function Home() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-  const testimonials = [
+  // Prova real: projetos próprios no ar (ainda sem depoimento de cliente).
+  const proofProjects = [
     {
-      name: "Carlos Eduardo",
-      role: "Proprietário, Pizzaria Bella Napoli",
-      comment: "O cardápio digital e os Reels entregues pela Sonho Studio mudaram nosso volume de pedidos no delivery em poucas semanas. Atendimento rápido e sem burocracia!",
-      rating: 5,
-      emoji: "🍕"
+      name: "Curioso Mapeado",
+      role: "Canal próprio • Vídeos com mapa animado",
+      comment: "Geografia e história explicadas em vídeo curto com mapa animado, motion graphics e narração — o mesmo padrão de animação que aplicamos nos vídeos dos clientes.",
+      emoji: "🗺️",
+      href: "https://www.instagram.com/curiosomapeado/"
     },
     {
-      name: "Dra. Juliana Mendes",
-      role: "Fisioterapeuta e Clínica JM",
-      comment: "Minha landing page e o sistema de agendamento ficaram prontos em tempo recorde. Meus pacientes elogiam a facilidade para marcar horários.",
-      rating: 5,
-      emoji: "✨"
+      name: "Casa Mapeada",
+      role: "Canal próprio • Vídeos de produto",
+      comment: "Vídeos curtos de organização e produtos para casa, com antes/depois, gancho forte e legenda — produzidos sem filmagem, a partir de imagem e roteiro.",
+      emoji: "🏠",
+      href: "https://www.instagram.com/casamapeada/"
     },
     {
-      name: "Marcos Vinicius",
-      role: "Gerente, Loja Veste Bem",
-      comment: "Contratei o Social Pack e vídeos curtos. Finalmente nossa presença digital tem a cara de uma empresa profissional e organizada. Recomendo muito!",
-      rating: 5,
-      emoji: "🚀"
+      name: "Sonho Objeto",
+      role: "Projeto próprio • Vídeos com IA",
+      comment: "Objetos falantes criados com IA: é o nosso laboratório público de vídeo curto — personagem, voz, legenda e gancho, o mesmo formato que adaptamos para o produto da sua loja.",
+      emoji: "🍓",
+      href: "https://www.instagram.com/sonhobjeto/"
     }
   ];
 
   const faqs = [
     {
-      question: "⏱️ Como funciona o prazo de entrega express?",
-      answer: "Nossos projetos são entregues entre 2 a 5 dias úteis, dependendo da complexidade. Trabalhamos com escopos objetivos e diretos para garantir agilidade sem perder qualidade."
+      question: "🎬 Preciso gravar vídeo ou aparecer?",
+      answer: "Não. Produzimos os vídeos com IA a partir das fotos ou do link dos seus produtos: roteiro, narração natural, animação, legenda e capa. Você só aprova e posta. Filmagem presencial, se um dia quiser, é orçada à parte."
     },
     {
-      question: "💳 Como é realizado o pagamento?",
-      answer: "Trabalhamos com condições facilitadas: sinal de 50% no início do projeto e os 50% restantes apenas na entrega final e aprovação. Aceitamos PIX, transferência e cartão."
+      question: "⏱️ Em quanto tempo fica pronto?",
+      answer: "O vídeo teste é entregue em até 48h úteis. Os pacotes mensais de vídeo são entregues em lotes semanais. Site ou landing page: primeira versão em até 5 dias úteis depois que recebemos textos e fotos."
     },
     {
-      question: "🇧🇷 Vocês atendem clientes fora da minha cidade?",
-      answer: "Sim! 100% do nosso atendimento é digital e remoto, permitindo atender com excelência pequenos negócios e empreendedores em todo o Brasil."
+      question: "💳 Como funciona o pagamento?",
+      answer: "Via Pix. Vídeo teste e mensalidades são pagos antecipados; site é 50% para começar e 50% na entrega. Fechando um pacote em até 7 dias, os R$ 97 do vídeo teste são abatidos."
     },
     {
-      question: "🎨 Preciso ter logotipo ou identidade visual pronta?",
-      answer: "Não obrigatoriamente. Podemos trabalhar com o que você já tem ou criar adaptações e elementos visuais profissionais para elevar o nível da sua marca desde o primeiro dia."
+      question: "📈 Vocês garantem venda ou viralização?",
+      answer: "Não — e desconfie de quem garante. O que garantimos é vídeo profissional com gancho forte, site bem feito, constância e entrega no prazo. Venda depende também de produto, preço e oferta; nosso trabalho é fazer seu negócio ser visto e entendido."
     },
     {
-      question: "🔄 E se eu precisar de ajustes na entrega?",
-      answer: "Todos os nossos serviços e pacotes incluem revisões estipuladas para garantir que o resultado final fique exatamente como você idealizou para o seu negócio."
+      question: "🌐 O site fica no meu nome?",
+      answer: "Sim. Sempre que possível, domínio e contas ficam no seu nome e você recebe os acessos. Manutenção mensal é opcional, não é fidelidade escondida."
+    },
+    {
+      question: "🔄 E se eu não gostar do resultado?",
+      answer: "É para isso que existe o vídeo teste de R$ 97: você vê o padrão no seu produto antes de qualquer pacote. Nos pacotes e sites, 1 rodada de ajustes por entrega está incluída."
     }
   ];
 
@@ -81,18 +86,18 @@ export function Home() {
               <img src={serviceImages.fotosIaTratamento} alt="" className="w-full h-44 sm:h-52 object-cover rounded-2xl border border-white/10 shadow-xl" />
             </div>
             <div className="space-y-3 sm:space-y-4">
-              <img src={serviceImages.atendimentoWhatsappIa} alt="" className="w-full h-44 sm:h-52 object-cover rounded-2xl border border-white/10 shadow-xl" />
+              <img src={serviceImages.producaoVideoReels} alt="" className="w-full h-44 sm:h-52 object-cover rounded-2xl border border-white/10 shadow-xl" />
               <img src={serviceImages.catalogoDigitalVinhos} alt="" className="w-full h-48 sm:h-56 object-cover rounded-2xl border border-white/10 shadow-xl" />
-              <img src={serviceImages.deliveryCozinhaPedidos} alt="" className="w-full h-40 sm:h-48 object-cover rounded-2xl border border-white/10 shadow-xl" />
+              <img src={serviceImages.catalogoDigitalVinhos} alt="" className="w-full h-40 sm:h-48 object-cover rounded-2xl border border-white/10 shadow-xl" />
             </div>
             <div className="hidden sm:block space-y-3 sm:space-y-4 -mt-6">
-              <img src={serviceImages.gestaoPedidosMercado} alt="" className="w-full h-48 sm:h-56 object-cover rounded-2xl border border-white/10 shadow-xl" />
+              <img src={serviceImages.fotosIaTratamento} alt="" className="w-full h-48 sm:h-56 object-cover rounded-2xl border border-white/10 shadow-xl" />
               <img src={serviceImages.identidadeVisualBranding} alt="" className="w-full h-44 sm:h-52 object-cover rounded-2xl border border-white/10 shadow-xl" />
-              <img src={serviceImages.agendamentoClinicaApp} alt="" className="w-full h-48 sm:h-56 object-cover rounded-2xl border border-white/10 shadow-xl" />
+              <img src={serviceImages.landingPageMacbook} alt="" className="w-full h-48 sm:h-56 object-cover rounded-2xl border border-white/10 shadow-xl" />
             </div>
             <div className="hidden lg:block space-y-3 sm:space-y-4">
               <img src={serviceImages.equipeSonhoStudio} alt="" className="w-full h-48 sm:h-56 object-cover rounded-2xl border border-white/10 shadow-xl" />
-              <img src={serviceImages.estudioAudioJingle} alt="" className="w-full h-44 sm:h-52 object-cover rounded-2xl border border-white/10 shadow-xl" />
+              <img src={serviceImages.reelsShortsApp} alt="" className="w-full h-44 sm:h-52 object-cover rounded-2xl border border-white/10 shadow-xl" />
               <img src={serviceImages.landingPageMacbook} alt="" className="w-full h-48 sm:h-56 object-cover rounded-2xl border border-white/10 shadow-xl" />
             </div>
           </div>
@@ -111,33 +116,33 @@ export function Home() {
               className="max-w-3xl"
             >
               <div className="inline-block border border-brand-accent/30 px-4 py-1.5 rounded-full text-xs font-black tracking-widest mb-6 bg-brand-accent/10 text-brand-accent">
-                MARKETING + DESIGN + TECNOLOGIA
+                SITES + VÍDEOS COM IA PARA PEQUENOS NEGÓCIOS
               </div>
               <h1 className="text-5xl md:text-6xl lg:text-7xl font-heading font-black leading-[1.1] mb-6 text-brand-light uppercase tracking-tight drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">
-                SEU NEGÓCIO<br />
-                MERECE PARECER<br />
-                <span className="text-brand-accent inline-block">MAIOR.</span>
+                SITE PROFISSIONAL<br />
+                E VÍDEO QUE VENDE.<br />
+                <span className="text-brand-accent inline-block">SEM VOCÊ GRAVAR NADA.</span>
               </h1>
               <p className="text-lg md:text-2xl text-white mb-10 max-w-xl leading-relaxed text-pretty font-medium drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
-                Criamos sites, vídeos, conteúdo, aplicativos, chatbots e automações para pequenos negócios venderem mais e parecerem profissionais no digital.
+                Montamos seu site ou landing page e produzimos vídeos curtos com IA a partir das fotos dos seus produtos — prontos para Instagram, TikTok, Shopee Vídeos e WhatsApp.
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 mb-6">
                 <Link
                   id="hero-cta-orcamento"
-                  to="/orcamento"
+                  to="/orcamento?pacote=video-teste"
                   className="bg-brand-accent shadow-[0_0_15px_rgba(255,215,0,0.3)] hover:shadow-[0_0_30px_rgba(255,215,0,0.5)] hover:scale-105 hover:bg-brand-accent-hover text-[#0a0a0a] px-8 py-4 rounded-full font-semibold flex justify-center items-center gap-2 transition-all text-lg"
                 >
-                  COMEÇAR MEU PROJETO
+                  VÍDEO TESTE — R$ 97
                   <ArrowRight size={20} />
                 </Link>
                 <Link
-                  id="hero-cta-simulador"
-                  to="/simulador"
+                  id="hero-cta-pacotes"
+                  to="/pacotes"
                   className="bg-white/10 hover:bg-white/15 border border-brand-accent/40 text-brand-light px-8 py-4 rounded-full font-semibold flex justify-center items-center gap-2 transition-all text-lg group"
                 >
-                  <TrendingUp size={18} className="text-brand-accent group-hover:scale-110 transition-transform" />
-                  SIMULADOR DE ROI
+                  <Clapperboard size={18} className="text-brand-accent group-hover:scale-110 transition-transform" />
+                  VER PACOTES
                 </Link>
                 <Link
                   id="hero-cta-precos"
@@ -149,31 +154,28 @@ export function Home() {
               </div>
 
               <div className="flex items-center gap-4 text-sm font-medium text-gray-400 mb-8">
-                <div className="flex items-center gap-1.5"><Globe size={16} /> Projetos online</div>
+                <div className="flex items-center gap-1.5"><Globe size={16} /> Projetos próprios no ar</div>
                 <div className="w-1.5 h-1.5 rounded-full bg-white/10"></div>
                 <div className="flex items-center gap-1.5"><ShieldCheck size={16} /> Atendimento Brasil</div>
                 <div className="w-1.5 h-1.5 rounded-full bg-white/10"></div>
-                <div className="flex items-center gap-1.5"><Clock size={16} /> Entregas a partir de 2 dias</div>
+                <div className="flex items-center gap-1.5"><Clock size={16} /> Vídeo teste em até 48h</div>
               </div>
 
               {/* Opções Rápidas da Hero */}
               <div className="pt-2 border-t border-white/10">
-                <p className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-3">Opções Populares em Destaque:</p>
+                <p className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-3">Comece por aqui:</p>
                 <div className="flex flex-wrap gap-2">
-                  <Link to="/servicos?cat=Web" className="bg-white/5 hover:bg-brand-accent hover:text-[#0a0a0a] text-brand-light text-xs font-bold px-4 py-2 rounded-full border border-white/10 transition-colors">
-                    🌐 Websites & Landing Pages
+                  <Link to="/orcamento?pacote=video-teste" className="bg-white/5 hover:bg-brand-accent hover:text-[#0a0a0a] text-brand-light text-xs font-bold px-4 py-2 rounded-full border border-white/10 transition-colors">
+                    🎬 Vídeo teste com IA — R$ 97
                   </Link>
-                  <Link to="/servicos?cat=Apps" className="bg-white/5 hover:bg-brand-accent hover:text-[#0a0a0a] text-brand-light text-xs font-bold px-4 py-2 rounded-full border border-white/10 transition-colors">
-                    📱 Apps & Delivery
+                  <Link to="/servicos?filter=Vídeos com IA" className="bg-white/5 hover:bg-brand-accent hover:text-[#0a0a0a] text-brand-light text-xs font-bold px-4 py-2 rounded-full border border-white/10 transition-colors">
+                    📱 Pacotes mensais de vídeo
                   </Link>
-                  <Link to="/servicos?cat=Conteúdo" className="bg-white/5 hover:bg-brand-accent hover:text-[#0a0a0a] text-brand-light text-xs font-bold px-4 py-2 rounded-full border border-white/10 transition-colors">
-                    🎬 Vídeos & Reels
+                  <Link to="/servicos?filter=Sites" className="bg-white/5 hover:bg-brand-accent hover:text-[#0a0a0a] text-brand-light text-xs font-bold px-4 py-2 rounded-full border border-white/10 transition-colors">
+                    🌐 Sites & Landing Pages
                   </Link>
-                  <Link to="/servicos?cat=Automação" className="bg-white/5 hover:bg-brand-accent hover:text-[#0a0a0a] text-brand-light text-xs font-bold px-4 py-2 rounded-full border border-white/10 transition-colors">
-                    🤖 Automação & IA
-                  </Link>
-                  <Link to="/servicos?cat=Design" className="bg-white/5 hover:bg-brand-accent hover:text-[#0a0a0a] text-brand-light text-xs font-bold px-4 py-2 rounded-full border border-white/10 transition-colors">
-                    🎨 Social Packs
+                  <Link to="/portfolio" className="bg-white/5 hover:bg-brand-accent hover:text-[#0a0a0a] text-brand-light text-xs font-bold px-4 py-2 rounded-full border border-white/10 transition-colors">
+                    ⭐ Projetos no ar
                   </Link>
                 </div>
               </div>
@@ -237,7 +239,7 @@ export function Home() {
                 icon: "🛠️",
                 badge: "Soluções Digitais",
                 title: "SERVIÇOS",
-                desc: "Sites de alta performance, Landing Pages, Apps, Vídeos & Automações inteligentes sob medida.",
+                desc: "Só dois focos, bem feitos: montagem de sites e criação de vídeos com IA para pequenos negócios.",
                 image: serviceImages.servicosOpcoesIlustracao,
                 btnText: "Ver Serviços",
               },
@@ -246,53 +248,44 @@ export function Home() {
                 icon: "🏷️",
                 badge: "Valores Transparentes",
                 title: "PREÇOS",
-                desc: "Tabela clara e justa a partir de R$ 350 com entregas rápidas e sem custos ocultos.",
+                desc: "Preço aberto, sem reunião para descobrir valor: vídeo teste a partir de R$ 97 e sites a partir de R$ 497.",
                 image: serviceImages.precosPlanosIlustracao,
                 btnText: "Consultar Tabela",
               },
               {
                 to: "/pacotes",
                 icon: "📦",
-                badge: "Combos All-in-One",
+                badge: "Sites + Vídeos",
                 title: "PACOTES",
-                desc: "Combos de marketing, presença social e ferramentas digitais para alavancar seu negócio.",
+                desc: "Vídeo teste, pacotes mensais de vídeo e site completo — comece pequeno e cresça com constância.",
                 image: serviceImages.pacotesComboIlustracao,
                 btnText: "Conhecer Pacotes",
               },
               {
                 to: "/portfolio",
                 icon: "⭐",
-                badge: "Cases & Resultados",
+                badge: "Projetos no ar",
                 title: "PORTFÓLIO",
-                desc: "Confira cases práticos, produções visuais e projetos digitais que convertem clientes.",
+                desc: "Canais e páginas próprios publicados: a gente testa no nosso negócio antes de vender para o seu.",
                 image: serviceImages.identidadeVisualBranding,
                 btnText: "Ver Portfólio",
               },
               {
                 to: "#about-section",
                 icon: "💡",
-                badge: "Estúdio & Equipe",
+                badge: "Quem produz",
                 title: "SOBRE NÓS",
-                desc: "Conheça nossa estrutura criativa com ilhas 4K, estúdio acústico e fundadores especialistas.",
+                desc: "Conheça quem monta seu site e produz seus vídeos com IA, sem jargão e sem reunião interminável.",
                 image: serviceImages.equipeSonhoStudio,
-                btnText: "Conhecer Estúdio",
-              },
-              {
-                to: "/simulador",
-                icon: "📈",
-                badge: "Previsão Financeira",
-                title: "SIMULADOR ROI",
-                desc: "Simule a projeção do retorno sobre seu investimento e o impacto nas vendas do seu negócio.",
-                image: serviceImages.gestaoPedidosMercado,
-                btnText: "Simular Retorno",
+                btnText: "Conhecer a equipe",
               },
               {
                 to: "/orcamento",
                 icon: "🚀",
                 badge: "Proposta Express 24h",
                 title: "ORÇAMENTO",
-                desc: "Inicie seu projeto agora e receba um orçamento personalizado em menos de 24 horas.",
-                image: serviceImages.atendimentoWhatsappIa,
+                desc: "Conte o que precisa e receba escopo, valor e prazo claros — ou comece direto pelo vídeo teste de R$ 97.",
+                image: serviceImages.producaoVideoReels,
                 btnText: "Pedir Orçamento",
                 isAccent: true,
               },
@@ -302,7 +295,7 @@ export function Home() {
                 icon: "🛠️",
                 badge: "Soluções Digitais",
                 title: "SERVIÇOS",
-                desc: "Sites de alta performance, Landing Pages, Apps, Vídeos & Automações inteligentes sob medida.",
+                desc: "Só dois focos, bem feitos: montagem de sites e criação de vídeos com IA para pequenos negócios.",
                 image: serviceImages.servicosOpcoesIlustracao,
                 btnText: "Ver Serviços",
               },
@@ -311,53 +304,44 @@ export function Home() {
                 icon: "🏷️",
                 badge: "Valores Transparentes",
                 title: "PREÇOS",
-                desc: "Tabela clara e justa a partir de R$ 350 com entregas rápidas e sem custos ocultos.",
+                desc: "Preço aberto, sem reunião para descobrir valor: vídeo teste a partir de R$ 97 e sites a partir de R$ 497.",
                 image: serviceImages.precosPlanosIlustracao,
                 btnText: "Consultar Tabela",
               },
               {
                 to: "/pacotes",
                 icon: "📦",
-                badge: "Combos All-in-One",
+                badge: "Sites + Vídeos",
                 title: "PACOTES",
-                desc: "Combos de marketing, presença social e ferramentas digitais para alavancar seu negócio.",
+                desc: "Vídeo teste, pacotes mensais de vídeo e site completo — comece pequeno e cresça com constância.",
                 image: serviceImages.pacotesComboIlustracao,
                 btnText: "Conhecer Pacotes",
               },
               {
                 to: "/portfolio",
                 icon: "⭐",
-                badge: "Cases & Resultados",
+                badge: "Projetos no ar",
                 title: "PORTFÓLIO",
-                desc: "Confira cases práticos, produções visuais e projetos digitais que convertem clientes.",
+                desc: "Canais e páginas próprios publicados: a gente testa no nosso negócio antes de vender para o seu.",
                 image: serviceImages.identidadeVisualBranding,
                 btnText: "Ver Portfólio",
               },
               {
                 to: "#about-section",
                 icon: "💡",
-                badge: "Estúdio & Equipe",
+                badge: "Quem produz",
                 title: "SOBRE NÓS",
-                desc: "Conheça nossa estrutura criativa com ilhas 4K, estúdio acústico e fundadores especialistas.",
+                desc: "Conheça quem monta seu site e produz seus vídeos com IA, sem jargão e sem reunião interminável.",
                 image: serviceImages.equipeSonhoStudio,
-                btnText: "Conhecer Estúdio",
-              },
-              {
-                to: "/simulador",
-                icon: "📈",
-                badge: "Previsão Financeira",
-                title: "SIMULADOR ROI",
-                desc: "Simule a projeção do retorno sobre seu investimento e o impacto nas vendas do seu negócio.",
-                image: serviceImages.gestaoPedidosMercado,
-                btnText: "Simular Retorno",
+                btnText: "Conhecer a equipe",
               },
               {
                 to: "/orcamento",
                 icon: "🚀",
                 badge: "Proposta Express 24h",
                 title: "ORÇAMENTO",
-                desc: "Inicie seu projeto agora e receba um orçamento personalizado em menos de 24 horas.",
-                image: serviceImages.atendimentoWhatsappIa,
+                desc: "Conte o que precisa e receba escopo, valor e prazo claros — ou comece direto pelo vídeo teste de R$ 97.",
+                image: serviceImages.producaoVideoReels,
                 btnText: "Pedir Orçamento",
                 isAccent: true,
               },
@@ -437,14 +421,14 @@ export function Home() {
             className="text-center mb-16"
           >
             <h2 className="text-3xl md:text-5xl font-heading font-black mb-4">DIGITAL SEM ENROLAÇÃO.</h2>
-            <p className="text-gray-400 text-lg">Processos desenhados para pequenos negócios.</p>
+            <p className="text-gray-400 text-lg">Dois serviços, escopo claro e prazo curto — feito para pequeno negócio.</p>
           </motion.div>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-white/10">
             {[
-              { num: "2-5", label: "DIAS", desc: "Primeira entrega" },
-              { num: "100%", label: "ONLINE", desc: "Atendimento nacional" },
-              { num: "1", label: "PARCEIRO", desc: "Design + mídia + tecnologia" },
+              { num: "48h", label: "VÍDEO TESTE", desc: "Do pedido ao vídeo pronto" },
+              { num: "5", label: "DIAS ÚTEIS", desc: "Primeira versão do site" },
+              { num: "2", label: "FOCOS", desc: "Sites + vídeos com IA, sem dispersão" },
             ].map((stat, idx) => (
               <motion.div
                 key={stat.label}
@@ -471,9 +455,9 @@ export function Home() {
             transition={{ repeat: Infinity, ease: "linear", duration: 20 }}
             className="flex gap-4"
           >
-            <span>SITES • VÍDEOS • REELS • FOTOS • AUTOMAÇÃO • DELIVERY • CHATBOTS • LANDING PAGES • DESIGN • JINGLES • </span>
-            <span>SITES • VÍDEOS • REELS • FOTOS • AUTOMAÇÃO • DELIVERY • CHATBOTS • LANDING PAGES • DESIGN • JINGLES • </span>
-            <span>SITES • VÍDEOS • REELS • FOTOS • AUTOMAÇÃO • DELIVERY • CHATBOTS • LANDING PAGES • DESIGN • JINGLES • </span>
+            <span>SITES • LANDING PAGES • VÍDEOS COM IA • REELS • TIKTOK • SHOPEE VÍDEOS • WHATSAPP • </span>
+            <span>SITES • LANDING PAGES • VÍDEOS COM IA • REELS • TIKTOK • SHOPEE VÍDEOS • WHATSAPP • </span>
+            <span>SITES • LANDING PAGES • VÍDEOS COM IA • REELS • TIKTOK • SHOPEE VÍDEOS • WHATSAPP • </span>
           </motion.div>
         </div>
       </div>
@@ -496,12 +480,12 @@ export function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
             {[
-              "Instagram improvisado.",
-              "Cardápio difícil de abrir.",
-              "Site que não existe.",
-              "WhatsApp lotado e caótico.",
-              "Promoção sem criatividade.",
-              "Pedidos chegando desorganizados.",
+              "Instagram sem vídeo que segure o dedo de quem rola o feed.",
+              "Produto bom, mas ninguém entende em 30 segundos.",
+              "Site que não existe — ou que envergonha no celular.",
+              "Cliente pede preço e some porque não achou nada profissional.",
+              "Sem tempo (nem vontade) de gravar vídeo toda semana.",
+              "Concorrente postando todo dia enquanto você posta quando dá.",
             ].map((problem, i) => (
               <motion.div
                 key={i}
@@ -531,7 +515,7 @@ export function Home() {
               to="/servicos"
               className="inline-flex items-center gap-2 bg-[#111111] text-brand-light hover:text-[#0a0a0a] px-8 py-4 rounded-full font-semibold hover:bg-brand-accent shadow-[0_0_15px_rgba(255,215,0,0.3)] hover:shadow-[0_0_30px_rgba(255,215,0,0.5)] hover:scale-105 transition-all"
             >
-              QUERO ARRUMAR MEU DIGITAL
+              QUERO SITE E VÍDEO QUE VENDEM
             </Link>
           </motion.div>
         </div>
@@ -550,7 +534,7 @@ export function Home() {
             <h2 className="text-4xl md:text-5xl font-heading font-black mb-4">
               O QUE PODEMOS FAZER<br />PELO SEU NEGÓCIO?
             </h2>
-            <p className="text-lg text-gray-400">Soluções adaptadas para a realidade do seu mercado.</p>
+            <p className="text-lg text-gray-400">O mesmo foco — site + vídeo com IA — aplicado à realidade do seu mercado.</p>
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -565,25 +549,25 @@ export function Home() {
               <div className="w-full aspect-[16/10] rounded-xl overflow-hidden mb-5 bg-black/40 border border-white/10 relative">
                 <img
                   src={serviceImages.cardapioDigitalBurger}
-                  alt="Restaurantes e Delivery"
+                  alt="Restaurantes e comida"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a]/80 via-transparent to-transparent"></div>
                 <span className="absolute bottom-2.5 left-3 bg-[#111111]/80 backdrop-blur-xs text-xs font-bold text-brand-accent px-2.5 py-1 rounded border border-white/10">
-                  ALIMENTAÇÃO & DELIVERY
+                  RESTAURANTES & COMIDA
                 </span>
               </div>
               <h3 className="text-2xl font-heading font-black mb-4 group-hover:text-brand-accent transition-colors">RESTAURANTES & DELIVERY</h3>
               <ul className="space-y-3 mb-8 flex-1">
-                {['Cardápio digital', 'Delivery Web App', 'Reels', 'Fotos', 'Promoções', 'Chatbot', 'WhatsApp'].map((item, i) => (
+                {['Cardápio digital com QR Code', 'Página de pedidos no WhatsApp', 'Vídeos dos pratos com IA', 'Vídeo de promoção da semana'].map((item, i) => (
                   <li key={i} className="flex items-center gap-2 text-brand-light/80 font-medium">
                     <div className="w-1.5 h-1.5 rounded-full bg-brand-accent shadow-[0_0_15px_rgba(255,215,0,0.3)]"></div>
                     {item}
                   </li>
                 ))}
               </ul>
-              <Link to="/orcamento?pacote=delivery-boost" className="font-black text-brand-light hover:text-brand-accent inline-flex items-center gap-2 mt-auto">
+              <Link to="/orcamento?pacote=site-mais-videos" className="font-black text-brand-light hover:text-brand-accent inline-flex items-center gap-2 mt-auto">
                 SOLUÇÕES PARA RESTAURANTE <ArrowRight size={16} />
               </Link>
             </motion.div>
@@ -598,7 +582,7 @@ export function Home() {
             >
               <div className="w-full aspect-[16/10] rounded-xl overflow-hidden mb-5 bg-black/40 border border-white/10 relative">
                 <img
-                  src={serviceImages.agendamentoClinicaApp}
+                  src={serviceImages.landingPageMacbook}
                   alt="Clínicas e Profissionais"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -610,14 +594,14 @@ export function Home() {
               </div>
               <h3 className="text-2xl font-heading font-black mb-4 group-hover:text-brand-accent transition-colors">CLÍNICAS & PROFISSIONAIS</h3>
               <ul className="space-y-3 mb-8 flex-1">
-                {['Site', 'Landing Page', 'Agendamento', 'Chatbot', 'Automação', 'Conteúdo', 'Fotos Profissionais'].map((item, i) => (
+                {['Site ou landing page profissional', 'Botão de agendamento no WhatsApp', 'Vídeos explicando serviços com IA', 'Vídeos de dúvidas frequentes'].map((item, i) => (
                   <li key={i} className="flex items-center gap-2 text-brand-light/80 font-medium">
                     <div className="w-1.5 h-1.5 rounded-full bg-brand-accent shadow-[0_0_15px_rgba(255,215,0,0.3)]"></div>
                     {item}
                   </li>
                 ))}
               </ul>
-              <Link to="/orcamento?pacote=agenda-cheia" className="font-black text-brand-light hover:text-brand-accent inline-flex items-center gap-2 mt-auto">
+              <Link to="/orcamento?pacote=site-presenca-local" className="font-black text-brand-light hover:text-brand-accent inline-flex items-center gap-2 mt-auto">
                 SOLUÇÕES PARA CLÍNICAS <ArrowRight size={16} />
               </Link>
             </motion.div>
@@ -632,7 +616,7 @@ export function Home() {
             >
               <div className="w-full aspect-[16/10] rounded-xl overflow-hidden mb-5 bg-black/40 border border-white/10 relative">
                 <img
-                  src={serviceImages.gestaoPedidosMercado}
+                  src={serviceImages.fotosIaTratamento}
                   alt="Lojas e Comércio Local"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -644,15 +628,15 @@ export function Home() {
               </div>
               <h3 className="text-2xl font-heading font-black mb-4 group-hover:text-brand-accent transition-colors">LOJAS & COMÉRCIO LOCAL</h3>
               <ul className="space-y-3 mb-8 flex-1">
-                {['Site', 'Catálogo Digital', 'Campanhas', 'Vídeos', 'Banners', 'Automação', 'Identidade Visual'].map((item, i) => (
+                {['Site ou catálogo digital', 'Vídeos de produto com IA', 'Versão para Shopee Vídeos', 'Página de links para a bio'].map((item, i) => (
                   <li key={i} className="flex items-center gap-2 text-brand-light/80 font-medium">
                     <div className="w-1.5 h-1.5 rounded-full bg-brand-accent shadow-[0_0_15px_rgba(255,215,0,0.3)]"></div>
                     {item}
                   </li>
                 ))}
               </ul>
-              <Link to="/orcamento?pacote=negocio-digital" className="font-black text-brand-light hover:text-brand-accent inline-flex items-center gap-2 mt-auto">
-                SOLUÇÕES PARA COMÉRCIO <ArrowRight size={16} />
+              <Link to="/orcamento?pacote=video-teste" className="font-black text-brand-light hover:text-brand-accent inline-flex items-center gap-2 mt-auto">
+                COMEÇAR PELO VÍDEO TESTE <ArrowRight size={16} />
               </Link>
             </motion.div>
           </div>
@@ -670,9 +654,9 @@ export function Home() {
             className="text-center max-w-3xl mx-auto mb-16"
           >
             <h2 className="text-4xl md:text-5xl font-heading font-black mb-4">
-              PACOTES PARA COLOCAR<br />SEU NEGÓCIO EM MOVIMENTO.
+              COMECE PEQUENO.<br />CRESCA COM CONSTÂNCIA.
             </h2>
-            <p className="text-lg text-gray-400">Soluções completas desenhadas para resolver problemas específicos.</p>
+            <p className="text-lg text-gray-400">Vídeo teste para conhecer o padrão, pacote mensal para postar sempre e site para parecer profissional.</p>
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -736,57 +720,6 @@ export function Home() {
         </div>
       </section>
 
-      {/* SIMULADOR DE ROI / CRESCIMENTO INTERATIVO */}
-      <section id="roi-simulator-banner" className="py-20 bg-black/40 border-y border-white/10 relative overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-brand-accent/10 rounded-full blur-[140px] pointer-events-none"></div>
-        <div className="container mx-auto px-4 md:px-6 relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 35 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="max-w-5xl mx-auto bg-gradient-to-b from-white/10 to-white/5 border border-brand-accent/40 rounded-3xl p-8 md:p-12 shadow-2xl"
-          >
-            <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
-              <div className="text-left flex-1">
-                <div className="inline-flex items-center gap-2 bg-brand-accent/20 text-brand-accent text-xs font-black px-3.5 py-1.5 rounded-full mb-4 border border-brand-accent/30">
-                  <Sparkles size={14} /> FERRAMENTA INTERATIVA GRATUITA
-                </div>
-                <h2 className="text-3xl md:text-4xl font-heading font-black mb-3 leading-tight">
-                  QUANTO SEU NEGÓCIO PODE CRESCER NO DIGITAL?
-                </h2>
-                <p className="text-gray-300 text-base md:text-lg mb-6 leading-relaxed">
-                  Criamos um simulador prático onde você escolhe os serviços da Sonho Studio e calcula na hora o aumento de faturamento, economia com taxas e o tempo para o projeto se pagar (payback).
-                </p>
-                <div className="flex flex-wrap items-center gap-3 text-xs md:text-sm font-semibold text-brand-light/90">
-                  <span className="flex items-center gap-1.5 bg-black/40 px-3 py-1.5 rounded-lg border border-white/10">
-                    ⚡ Simulação em 30 segundos
-                  </span>
-                  <span className="flex items-center gap-1.5 bg-black/40 px-3 py-1.5 rounded-lg border border-white/10">
-                    📊 Métricas por segmento
-                  </span>
-                  <span className="flex items-center gap-1.5 bg-black/40 px-3 py-1.5 rounded-lg border border-white/10">
-                    💰 Cálculo de Payback & ROI
-                  </span>
-                </div>
-              </div>
-
-              <div className="shrink-0 w-full lg:w-auto text-center">
-                <Link
-                  id="simulator-banner-btn"
-                  to="/simulador"
-                  className="inline-flex items-center justify-center gap-3 bg-brand-accent text-[#0a0a0a] font-black px-8 py-5 rounded-full text-lg shadow-[0_0_25px_rgba(255,215,0,0.35)] hover:scale-105 hover:bg-brand-accent-hover transition-all w-full lg:w-auto"
-                >
-                  CALCULAR MEU ROI
-                  <ArrowRight size={20} />
-                </Link>
-                <div className="text-xs text-gray-400 mt-3">Sem cadastro prévio • 100% interativo</div>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
       {/* CTA INTERMEDIÁRIO */}
       <section id="mid-cta-section" className="bg-brand-accent shadow-[0_0_15px_rgba(255,215,0,0.3)] py-20 text-brand-light">
         <motion.div
@@ -800,7 +733,7 @@ export function Home() {
             ENQUANTO VOCÊ PENSA,<br />SEU CONCORRENTE ESTÁ POSTANDO.
           </h2>
           <p className="text-xl font-medium mb-10 max-w-2xl mx-auto">
-            Coloque sua próxima campanha ou site no ar em poucos dias.
+            Mande a foto de um produto e receba o vídeo teste em até 48h. Simples assim.
           </p>
           <a
             id="mid-cta-whatsapp"
@@ -809,7 +742,7 @@ export function Home() {
             rel="noreferrer"
             className="inline-flex bg-[#111111] text-brand-light px-8 py-4 rounded-full font-black text-lg hover:bg-white/10 hover:text-brand-light transition-all hover:scale-105 shadow-xl"
           >
-            COMEÇAR AGORA
+            QUERO O VÍDEO TESTE — R$ 97
           </a>
         </motion.div>
       </section>
@@ -827,7 +760,7 @@ export function Home() {
             <h2 className="text-4xl md:text-5xl font-heading font-black mb-4">
               FAZER SOZINHO OU RESOLVER?
             </h2>
-            <p className="text-lg text-gray-400">Compare o modelo tradicional com a nossa agência express.</p>
+            <p className="text-lg text-gray-400">Compare fazer sozinho, contratar agência tradicional ou resolver com a Sonho Studio.</p>
           </motion.div>
 
           <motion.div
@@ -848,11 +781,11 @@ export function Home() {
               </thead>
               <tbody className="divide-y divide-white/10">
                 {[
-                  { feature: "Prazo de entrega", alone: "Semanas / Meses", trad: "Meses", us: "2 a 5 dias úteis" },
-                  { feature: "Quantidade de fornecedores", alone: "Vários", trad: "1", us: "1 centralizado" },
+                  { feature: "Prazo de entrega", alone: "Semanas / Meses", trad: "Meses", us: "Vídeo em 48h • site em 5 dias úteis" },
+                  { feature: "Precisa gravar/aparecer?", alone: "Sim, toda semana", trad: "Depende da equipe", us: "Não: produzimos com IA" },
                   { feature: "Preço transparente", alone: "Não existe", trad: "Só após reuniões", us: "Tabela aberta" },
-                  { feature: "Foco em pequenos negócios", alone: "N/A", trad: "Geralmente não", us: "Especialidade 100%" },
-                  { feature: "Velocidade de ajuste", alone: "Baixa", trad: "Lenta (processos)", us: "Express" },
+                  { feature: "Foco", alone: "N/A", trad: "De tudo um pouco", us: "Sites + vídeos com IA" },
+                  { feature: "Para começar", alone: "Aprender tudo do zero", trad: "Contrato e reunião", us: "Vídeo teste de R$ 97" },
                 ].map((row, i) => (
                   <tr key={i} className="hover:bg-white/5 transition-colors">
                     <td className="p-4 font-medium text-brand-light">{row.feature}</td>
@@ -867,8 +800,8 @@ export function Home() {
         </div>
       </section>
 
-      {/* DEPOIMENTOS (PROVA SOCIAL) */}
-      <section id="testimonials-section" className="py-24 bg-white/5 border-t border-white/10">
+      {/* PROVA REAL: PROJETOS PRÓPRIOS NO AR */}
+      <section id="proof-section" className="py-24 bg-white/5 border-t border-white/10">
         <div className="container mx-auto px-4 md:px-6">
           <motion.div
             initial={{ opacity: 0, y: 25 }}
@@ -878,16 +811,16 @@ export function Home() {
             className="text-center max-w-3xl mx-auto mb-16"
           >
             <span className="bg-brand-accent/10 border border-brand-accent/30 text-brand-accent text-xs font-black uppercase tracking-widest px-4 py-2 rounded-full mb-4 inline-block">
-              ⭐ PROVA SOCIAL
+              ⭐ PROVA REAL
             </span>
             <h2 className="text-4xl md:text-5xl font-heading font-black mb-4">
-              QUEM CONTRATOU, APROVOU.
+              A GENTE TESTA NO NOSSO NEGÓCIO ANTES.
             </h2>
-            <p className="text-lg text-gray-400">Veja o que empreendedores como você dizem sobre nossa entrega.</p>
+            <p className="text-lg text-gray-400">Sem depoimento inventado: estes são canais e projetos nossos, publicados e abertos para você conferir o padrão antes de contratar.</p>
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {testimonials.map((t, idx) => (
+            {proofProjects.map((t, idx) => (
               <motion.div
                 key={idx}
                 initial={{ opacity: 0, y: 30 }}
@@ -899,18 +832,16 @@ export function Home() {
                 <div>
                   <div className="flex items-center justify-between mb-4">
                     <span className="text-3xl">{t.emoji}</span>
-                    <div className="flex gap-1 text-brand-accent">
-                      {[...Array(t.rating)].map((_, i) => (
-                        <Star key={i} size={16} fill="currentColor" />
-                      ))}
-                    </div>
+                    <span className="text-[11px] font-black uppercase tracking-widest text-brand-accent bg-brand-accent/10 border border-brand-accent/30 px-2.5 py-1 rounded-full">No ar</span>
                   </div>
-                  <Quote className="text-brand-accent/20 mb-3" size={32} />
-                  <p className="text-gray-300 mb-6 leading-relaxed italic">"{t.comment}"</p>
+                  <p className="text-gray-300 mb-6 leading-relaxed">{t.comment}</p>
                 </div>
                 <div>
                   <div className="font-heading font-black text-brand-light text-lg">{t.name}</div>
-                  <div className="text-xs text-gray-400 font-medium">{t.role}</div>
+                  <div className="text-xs text-gray-400 font-medium mb-3">{t.role}</div>
+                  <a href={t.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-sm font-black text-brand-accent hover:text-brand-light transition-colors">
+                    Ver projeto <ArrowRight size={15} />
+                  </a>
                 </div>
               </motion.div>
             ))}
@@ -996,10 +927,10 @@ export function Home() {
               ✨ SOBRE A {agencyConfig.name.toUpperCase()}
             </span>
             <h2 className="text-4xl md:text-5xl font-heading font-black mb-4">
-              QUEM SOMOS & NOSSA INFRAESTRUTURA
+              QUEM SOMOS & COMO PRODUZIMOS
             </h2>
             <p className="text-lg text-gray-400 leading-relaxed">
-              Somos uma agência digital focada na execução rápida. Sem jargões complicados, sem reuniões intermináveis. Entregamos design, marketing e tecnologia rápido para o seu negócio vender mais.
+              Somos um estúdio enxuto com dois focos: montagem de sites e criação de vídeos com IA. Sem jargão, sem reunião interminável e sem você precisar gravar nada.
             </p>
           </motion.div>
 
@@ -1014,24 +945,24 @@ export function Home() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
               <div>
                 <div className="inline-flex items-center gap-2 bg-brand-accent/20 text-brand-accent text-xs font-black px-3 py-1.5 rounded-full mb-4">
-                  <Sparkles size={14} /> NOSSO ESTÚDIO CRIATIVO
+                  <Sparkles size={14} /> NOSSO PROCESSO COM IA
                 </div>
                 <h3 className="text-3xl md:text-4xl font-heading font-black mb-4">
-                  INFRAESTRUTURA DEDICADA À SUA MARCA.
+                  DA FOTO DO PRODUTO AO VÍDEO PRONTO.
                 </h3>
                 <p className="text-gray-400 leading-relaxed mb-6">
-                  Combinamos ilhas de edição audiovisual de ponta, captação 4K com estabilização, iluminação cênica de estúdio e estúdio dedicado para criação de áudio e jingles publicitários. Tudo integrado para agilizar cada entrega em até 5 dias úteis.
+                  Você manda foto ou link do produto. A gente escreve o roteiro com gancho, gera a cena e a narração com IA, anima, legenda e entrega o arquivo pronto para postar — o mesmo pipeline dos nossos canais Curioso Mapeado, Casa Mapeada e Sonho Objeto.
                 </p>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="bg-black/30 p-4 rounded-xl border border-white/10">
                     <Monitor className="text-brand-accent mb-2" size={24} />
-                    <h4 className="font-bold text-sm text-brand-light">Design & Edição</h4>
-                    <p className="text-xs text-gray-400">Suíte completa Adobe & IA</p>
+                    <h4 className="font-bold text-sm text-brand-light">Sites & Landing Pages</h4>
+                    <p className="text-xs text-gray-400">Design, texto de vendas e publicação</p>
                   </div>
                   <div className="bg-black/30 p-4 rounded-xl border border-white/10">
-                    <Disc3 className="text-brand-accent mb-2" size={24} />
-                    <h4 className="font-bold text-sm text-brand-light">Áudio & Jingles</h4>
-                    <p className="text-xs text-gray-400">Captação e masterização</p>
+                    <Clapperboard className="text-brand-accent mb-2" size={24} />
+                    <h4 className="font-bold text-sm text-brand-light">Vídeos com IA</h4>
+                    <p className="text-xs text-gray-400">Roteiro, narração, animação e legenda</p>
                   </div>
                 </div>
               </div>
@@ -1040,23 +971,23 @@ export function Home() {
                 <div className="relative aspect-[4/3] rounded-xl overflow-hidden border border-white/20 group">
                   <img
                     src={serviceImages.equipeSonhoStudio}
-                    alt="Estúdio Sonho Studio"
+                    alt="Produção de sites na Sonho Studio"
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute bottom-2 left-2 bg-black/70 backdrop-blur-xs text-[10px] font-bold text-brand-light px-2 py-1 rounded">
-                    Ilha de Criação & Vídeo
+                    Montagem de sites
                   </div>
                 </div>
                 <div className="relative aspect-[4/3] rounded-xl overflow-hidden border border-white/20 group">
                   <img
-                    src={serviceImages.estudioAudioJingle}
-                    alt="Estúdio de Áudio"
+                    src={serviceImages.producaoVideoReels}
+                    alt="Criação de vídeos com IA"
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute bottom-2 left-2 bg-black/70 backdrop-blur-xs text-[10px] font-bold text-brand-light px-2 py-1 rounded">
-                    Estúdio de Áudio & Gravação
+                    Criação de vídeos com IA
                   </div>
                 </div>
               </div>
@@ -1073,14 +1004,14 @@ export function Home() {
           >
             <div className="text-center mb-12">
               <h3 className="text-3xl md:text-4xl font-heading font-black mb-3">COMO FUNCIONA NOSSO PROCESSO</h3>
-              <p className="text-gray-400 text-base">Da ideia ao ar em tempo recorde.</p>
+              <p className="text-gray-400 text-base">Da foto do produto (ou da ideia do site) ao ar, sem enrolação.</p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4">
               {[
                 { num: '01', title: 'VOCÊ CONTA O QUE PRECISA.', desc: 'Briefing rápido.' },
                 { num: '02', title: 'NÓS DEFINIMOS O PLANO.', desc: 'Escopo, valor e prazo claros.' },
-                { num: '03', title: 'A GENTE PRODUZ.', desc: 'Design, mídia ou tecnologia.' },
+                { num: '03', title: 'A GENTE PRODUZ.', desc: 'Site e/ou vídeo com IA.' },
                 { num: '04', title: 'VOCÊ APROVA.', desc: 'Rodada de ajustes conforme pacote.' },
                 { num: '05', title: 'PUBLICAMOS.', desc: 'Seu novo ativo vai para o ar.' }
               ].map((step, idx) => (
@@ -1172,15 +1103,15 @@ export function Home() {
             <span className="text-brand-accent">JÁ ESTÁ ONLINE.</span>
           </h2>
           <p className="text-xl text-gray-400 mb-10">
-            Agora falta encontrar o seu negócio do jeito certo.
+            Comece pelo vídeo teste de R$ 97 ou peça o site. Em poucos dias seu negócio está no ar e postando.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               id="final-cta-orcamento"
-              to="/orcamento"
+              to="/orcamento?pacote=video-teste"
               className="bg-brand-accent shadow-[0_0_15px_rgba(255,215,0,0.3)] hover:shadow-[0_0_30px_rgba(255,215,0,0.5)] hover:scale-105 hover:bg-brand-accent-hover text-[#0a0a0a] px-8 py-4 rounded-full font-semibold text-lg transition-all"
             >
-              COMEÇAR MEU PROJETO
+              VÍDEO TESTE — R$ 97
             </Link>
             <a
               id="final-cta-whatsapp"

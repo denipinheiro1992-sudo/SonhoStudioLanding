@@ -9,10 +9,10 @@ export function Packages() {
       <section className="bg-[#111111] text-brand-light pt-32 pb-20">
         <div className="container mx-auto px-4 md:px-6 text-center max-w-3xl">
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-black mb-6">
-            PACOTES <span className="text-brand-accent">INTELIGENTES.</span>
+            SITES E VÍDEOS COM IA, <span className="text-brand-accent">SEM ENROLAÇÃO.</span>
           </h1>
           <p className="text-lg text-gray-400">
-            Combinações de serviços pensadas para resolver problemas reais de pequenos negócios.
+            Comece pelo vídeo teste de R$ 97, poste toda semana com o pacote mensal e tenha um site profissional para fechar a venda.
           </p>
         </div>
       </section>
@@ -80,15 +80,13 @@ export function Packages() {
       <section className="py-24 bg-[#111111] text-brand-light">
         <div className="container mx-auto px-4 md:px-6">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-heading font-black mb-4">RECORRÊNCIA MENSAL</h2>
-            <p className="text-gray-400">Para negócios que precisam de criação constante.</p>
+            <h2 className="text-4xl font-heading font-black mb-4">VÍDEOS COM IA TODO MÊS</h2>
+            <p className="text-gray-400">Constância sem gravar nada: você manda as fotos dos produtos, a gente entrega os vídeos prontos em lotes semanais. Sem fidelidade.</p>
           </div>
           
-          <div className="max-w-3xl mx-auto bg-[#111111] border border-white/10 rounded-2xl p-8 md:p-12 relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-brand-accent shadow-[0_0_15px_rgba(255,215,0,0.3)] hover:shadow-[0_0_30px_rgba(255,215,0,0.5)] hover:scale-105/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
-            
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
             {recurringPlans.map(plan => (
-              <div key={plan.id} className="relative z-10 flex flex-col md:flex-row gap-12 items-center">
+              <div key={plan.id} className="relative bg-[#111111] border border-white/10 hover:border-brand-accent transition-colors rounded-2xl p-8 flex flex-col">
                 <div className="flex-1">
                   <h3 className="text-3xl font-heading font-black mb-2">{plan.name}</h3>
                   <p className="text-gray-400 mb-8">{plan.description}</p>
@@ -104,7 +102,7 @@ export function Packages() {
                   <p className="text-sm text-gray-400 italic">{plan.note}</p>
                 </div>
                 
-                <div className="w-full md:w-auto shrink-0 flex flex-col items-center">
+                <div className="w-full shrink-0 flex flex-col items-center mt-auto pt-4">
                   <div className="text-gray-400 font-medium mb-2">Investimento</div>
                   <div className="flex items-baseline gap-1 mb-2">
                     <span className="text-5xl font-heading font-black text-brand-light">R$ {plan.price}</span>
@@ -116,7 +114,7 @@ export function Packages() {
                     to={`/orcamento?plano=${plan.id}`}
                     className="w-full bg-brand-accent shadow-[0_0_15px_rgba(255,215,0,0.3)] hover:shadow-[0_0_30px_rgba(255,215,0,0.5)] hover:scale-105 hover:bg-brand-accent-hover text-[#0a0a0a] py-4 px-8 rounded-full font-black text-center transition-colors"
                   >
-                    ASSINAR PLANO
+                    COMEÇAR POR ESTE
                   </Link>
                 </div>
               </div>

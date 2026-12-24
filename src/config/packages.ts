@@ -11,105 +11,154 @@ export interface Package {
   image: string;
 }
 
+// Pacotes da vitrine: só sites + vídeos com IA.
+// Os três primeiros aparecem em destaque na Home.
 export const packages: Package[] = [
   {
-    id: 'presenca-local',
-    name: 'Presença Local',
-    description: 'Ideal para quem ainda depende praticamente só de Instagram e WhatsApp.',
-    price: 1997,
-    deliveryTime: 'Até 5 dias úteis',
-    badge: 'MAIS FÁCIL PARA COMEÇAR',
-    image: serviceImages.cardapioDigitalBurger,
+    id: 'video-teste',
+    name: 'Vídeo Teste com IA',
+    description: 'Comece pequeno: 1 vídeo completo do seu produto, sem gravar nada. Fechando um pacote em até 7 dias, os R$ 97 são abatidos.',
+    price: 97,
+    deliveryTime: 'Até 48h úteis',
+    badge: 'COMECE POR AQUI',
+    image: serviceImages.reelsShortsApp,
     includes: [
-      'Landing Page Pro',
-      '3 artes promocionais',
-      '10 fotos tratadas/IA',
-      'WhatsApp integrado',
-      'Google Maps',
+      '1 vídeo 9:16 pronto para postar',
+      'Roteiro com gancho + narração natural',
+      'Animação, legenda queimada e capa',
+      'Legenda do post pronta',
+      '1 rodada de ajuste',
     ]
   },
   {
-    id: 'conteudo-turbo',
-    name: 'Conteúdo Turbo',
-    description: 'Acelere suas redes sociais com conteúdo em vídeo e imagens de alta qualidade.',
-    price: 1797,
-    deliveryTime: 'Até 5 dias úteis (1ª entrega)',
-    badge: 'MAIS CONTEÚDO',
+    id: 'videos-crescimento',
+    name: 'Vídeos Crescimento',
+    description: '12 vídeos com IA por mês para postar 3x por semana com constância, a partir das fotos dos seus produtos.',
+    price: 1497,
+    deliveryTime: 'Por mês • lotes semanais',
+    badge: 'RECOMENDADO',
     image: serviceImages.producaoVideoReels,
     includes: [
-      '4 Reels',
-      '10 artes',
-      '10 imagens comerciais tratadas/IA',
-      '1 banner promocional',
+      '12 vídeos/mês (Reels, TikTok, Shorts)',
+      'Roteiro, narração e animação',
+      'Legenda queimada + capa',
+      '1 versão Shopee Vídeos/mês',
+      'Sugestão de produtos da semana',
     ]
   },
   {
-    id: 'negocio-digital',
-    name: 'Negócio Digital',
-    description: 'A base completa que todo pequeno negócio precisa para crescer online.',
+    id: 'site-presenca-local',
+    name: 'Site Presença Local',
+    description: 'Site enxuto e profissional para o cliente te encontrar no Google e chamar no WhatsApp.',
     price: 1997,
     deliveryTime: 'Até 5 dias úteis (1ª versão)',
-    badge: 'MAIS VENDIDO',
+    badge: 'SITE COMPLETO',
+    image: serviceImages.landingPageMacbook,
+    includes: [
+      'Início, serviços e contato',
+      'WhatsApp integrado',
+      'Google Maps',
+      'SEO básico e Analytics',
+      '1 rodada de ajustes',
+    ]
+  },
+  {
+    id: 'landing-page-express',
+    name: 'Landing Page Express',
+    description: 'Uma página de vendas feita para transformar visita em conversa no WhatsApp.',
+    price: 997,
+    deliveryTime: 'Até 5 dias úteis (1ª versão)',
+    badge: 'PÁGINA DE VENDAS',
+    image: serviceImages.catalogoDigitalVinhos,
+    includes: [
+      'Design personalizado',
+      'Texto de vendas estruturado',
+      'WhatsApp e formulário',
+      'SEO básico e Analytics',
+      '1 rodada de ajustes',
+    ]
+  },
+  {
+    id: 'site-mais-videos',
+    name: 'Site + Vídeos de Lançamento',
+    description: 'Landing page nova já com 4 vídeos com IA para divulgar a oferta na estreia.',
+    price: 2497,
+    deliveryTime: 'Até 5 dias úteis (1ª versão)',
+    badge: 'COMBO',
     image: serviceImages.equipeSonhoStudio,
     includes: [
-      'Site Profissional',
-      '1 Reel',
-      '5 artes',
-      '10 fotos tratadas/IA',
-      'WhatsApp integrado',
-      'SEO básico e Analytics',
+      'Landing Page Express completa',
+      '4 vídeos com IA (9:16)',
+      'Capas e legendas dos posts',
+      'WhatsApp, Maps e SEO básico',
+      '1 rodada de ajustes',
     ]
   },
   {
-    id: 'delivery-boost',
-    name: 'Delivery Boost',
-    description: 'Feito especialmente para restaurantes, pizzarias, adegas e dark kitchens.',
-    price: 1997,
-    deliveryTime: 'Até 5 dias úteis (1ª versão)',
-    badge: 'RESTAURANTES',
-    image: serviceImages.deliveryCozinhaPedidos,
+    id: 'pagina-links-cardapio',
+    name: 'Página de Links ou Cardápio Digital',
+    description: 'Página rápida e bonita no celular para ver produtos/cardápio e chamar no WhatsApp.',
+    price: 497,
+    deliveryTime: '2-3 dias úteis',
+    badge: 'ENTRADA RÁPIDA',
+    image: serviceImages.cardapioDigitalBurger,
     includes: [
-      'Delivery Web App',
-      'Cardápio Digital',
-      '1 vídeo propaganda',
-      '5 artes',
-      'QR Code de mesa',
-      'WhatsApp integrado',
-    ]
-  },
-  {
-    id: 'agenda-cheia',
-    name: 'Agenda Cheia',
-    description: 'Ideal para dentistas, nutricionistas, psicólogos, clínicas e salões.',
-    price: 1997,
-    deliveryTime: 'Até 5 dias úteis (1ª versão)',
-    badge: 'CLÍNICAS & SERVIÇOS',
-    image: serviceImages.agendamentoClinicaApp,
-    includes: [
-      'Web App de Agendamento',
-      'Landing Page',
-      'Chatbot Inicial',
-      '5 artes para redes',
+      'Design responsivo',
+      'Produtos ou cardápio com fotos e preços',
+      'Botão de WhatsApp',
+      'QR Code para mesa/balcão',
+      'Publicação incluída',
     ]
   }
 ];
 
+// Recorrência mensal de vídeos com IA (produção remota, sem filmagem).
 export const recurringPlans = [
   {
-    id: 'marketing-local',
-    name: 'Marketing Local',
-    description: 'Sua presença digital gerenciada, sem complicação.',
-    price: 597,
+    id: 'videos-essencial',
+    name: 'Vídeos Essencial',
+    description: 'Para começar a postar com constância: 2 vídeos por semana.',
+    price: 1097,
     period: '/mês',
-    deliveryTime: '1º lote em até 5 dias úteis',
+    deliveryTime: '8 vídeos/mês • lotes semanais',
     includes: [
-      '8 artes',
-      '4 Reels',
-      '2 campanhas promocionais',
-      'Copy e calendário de conteúdo',
-      '1 reunião estratégica mensal',
-      'Relatório simplificado'
+      '8 vídeos com IA/mês',
+      'Roteiro, narração e animação',
+      'Legenda queimada + capa',
+      'Legenda do post + hashtags',
     ],
-    note: 'Não inclui verba de mídia paga.'
+    note: 'Sem fidelidade. Produção remota a partir de foto/link do produto.'
+  },
+  {
+    id: 'videos-crescimento',
+    name: 'Vídeos Crescimento',
+    description: 'O ritmo ideal para loja que vende toda semana: 3 vídeos por semana.',
+    price: 1497,
+    period: '/mês',
+    deliveryTime: '12 vídeos/mês • lotes semanais',
+    includes: [
+      '12 vídeos com IA/mês',
+      'Roteiro, narração e animação',
+      'Legenda queimada + capa',
+      '1 versão Shopee Vídeos/mês',
+      'Sugestão de produtos da semana',
+    ],
+    note: 'Sem fidelidade. O vídeo teste de R$ 97 é abatido da primeira mensalidade.'
+  },
+  {
+    id: 'videos-loja-ativa',
+    name: 'Vídeos Loja Ativa',
+    description: 'Conteúdo quase diário para quem vende todo dia.',
+    price: 2197,
+    period: '/mês',
+    deliveryTime: '20 vídeos/mês • lotes semanais',
+    includes: [
+      '20 vídeos com IA/mês',
+      'Roteiro, narração e animação',
+      'Legenda queimada + capa',
+      '4 versões Shopee Vídeos/mês',
+      'Prioridade na fila de produção',
+    ],
+    note: 'Sem fidelidade. Filmagem presencial, se necessária, é orçada à parte.'
   }
 ];

@@ -1,7 +1,7 @@
 export const agencyConfig = {
   name: 'Sonho Studio',
   whatsappNumber: '5511937216282',
-  whatsappLink: 'http://wa.me/5511937216282',
+  whatsappLink: 'https://wa.me/5511937216282',
   email: 'adm.studiosonho@gmail.com',
   instagram: '@sonhostudiodigital',
   location: 'São Paulo-SP',
@@ -9,6 +9,6 @@ export const agencyConfig = {
 };
 
 export const defaultMessages = {
-  quote: "Olá! Gostaria de falar sobre um projeto para o meu negócio.",
-  contact: "Olá! Vim pelo site e gostaria de tirar algumas dúvidas.",
+  quote: "Olá! Quero saber mais sobre sites e vídeos com IA para o meu negócio.",
+  contact: "Olá! Vim pelo site da Sonho Studio e quero começar pelo vídeo teste de R$ 97.",
 };
