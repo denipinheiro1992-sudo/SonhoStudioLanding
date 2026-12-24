@@ -6,6 +6,7 @@ import { packages } from '../config/packages';
 import { agencyConfig } from '../config/agency';
 import { serviceImages } from '../config/images';
 import { GaleriaResultados } from '../components/GaleriaResultados';
+import { InstagramReels } from '../components/InstagramReels';
 import { galeria } from '../config/galeria';
 
 // Imagens reais do portfólio nos cards (coerência com o que cada card promete)
@@ -613,6 +614,9 @@ export function Home() {
 
       {/* GALERIA DE RESULTADOS (SE VIRA AI) */}
       <GaleriaResultados />
+
+      {/* TOP 6 REELS DO @SONHOBJETO (EMBED INSTAGRAM) */}
+      <InstagramReels />
 
       {/* CTA INTERMEDIÁRIO */}
       <section id="mid-cta-section" className="bg-brand-accent shadow-[0_0_15px_rgba(255,215,0,0.3)] py-20 text-brand-light">
