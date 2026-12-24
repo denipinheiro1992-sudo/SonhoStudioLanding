@@ -83,7 +83,7 @@ export function Layout() {
         <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
           <Link to="/" className="flex items-center transition-transform hover:scale-105 py-0.5" aria-label="Sonho Studio">
             <img
-              src="/logo-1.png"
+              src="/logo-sonho-studio.png"
               alt="Sonho Studio"
               className="h-9 sm:h-10 md:h-12 w-auto object-contain"
               referrerPolicy="no-referrer"
@@ -136,7 +136,7 @@ export function Layout() {
             <div className="flex items-center justify-between mb-12">
               <Link to="/" className="flex items-center" onClick={() => setMobileMenuOpen(false)} aria-label="Sonho Studio">
                 <img
-                  src="/logo-1.png"
+                  src="/logo-sonho-studio.png"
                   alt="Sonho Studio"
                   className="h-10 w-auto object-contain"
                   referrerPolicy="no-referrer"
@@ -198,7 +198,7 @@ export function Layout() {
             <div>
               <div className="flex items-center mb-6">
                 <img
-                  src="/logo-1.png"
+                  src="/logo-sonho-studio.png"
                   alt="Sonho Studio"
                   className="h-10 w-auto object-contain"
                   referrerPolicy="no-referrer"

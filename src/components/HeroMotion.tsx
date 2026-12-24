@@ -119,6 +119,36 @@ export function HeroMotion() {
       <div className="container mx-auto px-4 md:px-6 relative z-10 grid lg:grid-cols-2 gap-14 lg:gap-8 items-center">
         {/* Copy */}
         <div>
+          {/* Boas-vindas com a logo em destaque animado */}
+          <motion.div
+            initial={{ opacity: 0, y: 30, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="mb-7"
+          >
+            <motion.p
+              initial={{ opacity: 0, letterSpacing: '0.6em' }}
+              animate={{ opacity: 1, letterSpacing: '0.35em' }}
+              transition={{ delay: 0.25, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+              className="text-brand-accent font-black uppercase text-sm md:text-base mb-3"
+            >
+              👋 Bem-vindo ao
+            </motion.p>
+            <motion.img
+              src="/logo-sonho-studio.png"
+              alt="Sonho Studio"
+              animate={{ y: [0, -9, 0], rotate: [0, -0.6, 0.6, 0] }}
+              transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
+              className="w-[320px] sm:w-[400px] lg:w-[460px] max-w-full h-auto drop-shadow-[0_0_34px_rgba(255,215,0,0.40)]"
+            />
+            <motion.div
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ delay: 0.55, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+              className="h-[3px] w-56 mt-4 rounded-full bg-gradient-to-r from-brand-accent via-white to-transparent origin-left"
+            />
+          </motion.div>
+
           <motion.div
             initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
