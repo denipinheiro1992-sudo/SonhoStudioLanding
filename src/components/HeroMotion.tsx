@@ -126,21 +126,85 @@ export function HeroMotion() {
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="mb-7 flex flex-col items-center"
           >
-            <motion.p
-              initial={{ opacity: 0, letterSpacing: '0.6em' }}
-              animate={{ opacity: 1, letterSpacing: '0.35em' }}
-              transition={{ delay: 0.25, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-              className="text-brand-accent font-black uppercase text-sm md:text-base mb-3"
+            {/* Bem-vindo em loop: mão acenando + letras em onda */}
+            <p
+              aria-label="Bem-vindo ao"
+              className="text-brand-accent font-black uppercase text-sm md:text-base mb-4 flex items-center gap-2 tracking-[0.35em]"
             >
-              👋 Bem-vindo ao
-            </motion.p>
-            <motion.img
-              src="/logo-sonho-studio.png"
-              alt="Sonho Studio"
-              animate={{ y: [0, -9, 0], rotate: [0, -0.6, 0.6, 0] }}
-              transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-              className="w-[320px] sm:w-[400px] lg:w-[460px] max-w-full h-auto drop-shadow-[0_0_34px_rgba(255,215,0,0.40)]"
-            />
+              <motion.span
+                aria-hidden
+                animate={{ rotate: [0, 20, -8, 20, 0] }}
+                transition={{ duration: 1.5, repeat: Infinity, repeatDelay: 1.6, ease: 'easeInOut' }}
+                style={{ originX: 0.7, originY: 0.7 }}
+                className="inline-block text-lg md:text-xl tracking-normal"
+              >
+                👋
+              </motion.span>
+              <span aria-hidden className="flex">
+                {'BEM-VINDO AO'.split('').map((letra, i) => (
+                  <motion.span
+                    key={i}
+                    animate={{ y: [0, -9, 0], opacity: [0.55, 1, 0.55] }}
+                    transition={{ duration: 0.75, delay: i * 0.07, repeat: Infinity, repeatDelay: 1.7, ease: 'easeInOut' }}
+                    className="inline-block"
+                  >
+                    {letra === ' ' ? '\u00A0' : letra}
+                  </motion.span>
+                ))}
+              </span>
+            </p>
+
+            {/* Logomarca 3D flutuante: gira em Y/X com camadas de extrusão, brilho varrendo e sombra no chão */}
+            <div className="relative" style={{ perspective: 1000 }}>
+              <motion.div
+                animate={{ rotateY: [-16, 16, -16], rotateX: [7, -5, 7], y: [0, -14, 0] }}
+                transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+                style={{ transformStyle: 'preserve-3d' }}
+                className="relative w-[320px] sm:w-[400px] lg:w-[460px] max-w-full"
+              >
+                <img
+                  src="/logo-sonho-studio.png" alt="" aria-hidden
+                  style={{ transform: 'translateZ(-28px) translate(12px, 14px)' }}
+                  className="absolute inset-0 w-full h-auto opacity-35 blur-[1px] [filter:brightness(0)_sepia(1)_saturate(6)_hue-rotate(8deg)]"
+                />
+                <img
+                  src="/logo-sonho-studio.png" alt="" aria-hidden
+                  style={{ transform: 'translateZ(-14px) translate(6px, 7px)' }}
+                  className="absolute inset-0 w-full h-auto opacity-55 [filter:brightness(0)_sepia(1)_saturate(6)_hue-rotate(8deg)]"
+                />
+                <img
+                  src="/logo-sonho-studio.png" alt="Sonho Studio"
+                  style={{ transform: 'translateZ(34px)' }}
+                  className="relative w-full h-auto drop-shadow-[0_18px_34px_rgba(255,215,0,0.35)]"
+                />
+                {/* Brilho varrendo a logo, recortado pelo formato dela */}
+                <div
+                  aria-hidden
+                  style={{
+                    transform: 'translateZ(40px)',
+                    maskImage: 'url(/logo-sonho-studio.png)',
+                    WebkitMaskImage: 'url(/logo-sonho-studio.png)',
+                    maskSize: 'contain', WebkitMaskSize: 'contain',
+                    maskRepeat: 'no-repeat', WebkitMaskRepeat: 'no-repeat',
+                    maskPosition: 'center', WebkitMaskPosition: 'center',
+                  }}
+                  className="absolute inset-0 overflow-hidden pointer-events-none"
+                >
+                  <motion.div
+                    animate={{ x: ['-180%', '480%'] }}
+                    transition={{ duration: 2.6, repeat: Infinity, repeatDelay: 2.4, ease: 'easeInOut' }}
+                    className="absolute inset-y-0 w-1/4 -skew-x-[18deg] bg-gradient-to-r from-transparent via-white/70 to-transparent"
+                  />
+                </div>
+              </motion.div>
+              {/* Sombra/glow no chão acompanhando a flutuação */}
+              <motion.div
+                aria-hidden
+                animate={{ scaleX: [1, 0.8, 1], opacity: [0.5, 0.28, 0.5] }}
+                transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+                className="mx-auto mt-6 h-5 w-64 max-w-[70%] rounded-[100%] bg-brand-accent/30 blur-xl"
+              />
+            </div>
             <motion.div
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
